@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!--
+  姓名：李佳 | 学号：23001011029 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+  说明：bilibili 模仿站 - 数据库连接测试页
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据库连接测试 | bilibili 模仿站</title>
+  <link rel="stylesheet" href="./css/li_database.css">
+</head>
+<body>
+  <div class="li_wrap">
+    <a class="li_back" href="./index.html">← 返回首页</a>
+
+    <section class="li_card">
+      <h1 class="li_title">数据库连接测试</h1>
+      <p class="li_subtitle">输入 MySQL 用户名和密码，测试后端能否成功连接数据库（主机与库名读取自 backend/.env）</p>
+
+      <form id="li_dbForm" class="li_form" autocomplete="off">
+        <label class="li_field">
+          <span class="li_label">用户名</span>
+          <input id="li_userInput" class="li_input" type="text" placeholder="例如：root" value="root" required>
+        </label>
+
+        <label class="li_field">
+          <span class="li_label">密码</span>
+          <input id="li_passwordInput" class="li_input" type="password" placeholder="请输入数据库密码" required>
+        </label>
+
+        <div class="li_actions">
+          <button id="li_submitBtn" class="li_btn" type="submit">连接数据库</button>
+          <button id="li_resetBtn" class="li_btn li_btn--ghost" type="reset">重置</button>
+        </div>
+      </form>
+
+      <div id="li_result" class="li_result li_result--idle">请输入用户名和密码后点击「连接数据库」</div>
+
+      <ul class="li_tips">
+        <li>姓名：李佳　学号：23001011029</li>
+        <li>接口：POST /api/li_db/test</li>
+      </ul>
+    </section>
+  </div>
+
+  <script src="./js/li_database.js"></script>
+</body>
+</html>

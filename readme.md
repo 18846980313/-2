@@ -49,13 +49,13 @@
 2. 按 `backend/.env` 中的变量名配置数据库连接：
    `DB_USER`、`DB_PASSWORD`、`DB_HOST`、`DB_NAME`。
 
-3. 启动服务：
+3. 启动服务（任选其一）：
 
-   ```bash
-   npm start
-   ```
+   - 双击根目录的 `li_run_backend.bat`（自动安装依赖并启动）
+   - 或在 `backend/` 下执行 `npm start`
 
-4. 浏览器访问 <http://localhost:1029>，接口健康检查为 <http://localhost:1029/api/li_ping>。
+4. 浏览器访问 <http://localhost:1029>，接口健康检查为 <http://localhost:1029/api/li_ping>；
+   数据库连接测试页为 <http://localhost:1029/database.html>。
 
 ## 作者信息
 

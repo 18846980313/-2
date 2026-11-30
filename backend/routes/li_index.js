@@ -4,10 +4,14 @@
  */
 const express = require('express');
 const li_pingController = require('../controllers/li_pingController');
+const li_dbController = require('../controllers/li_dbController');
 
 const li_router = express.Router();
 
 // 健康检查
 li_router.get('/li_ping', li_pingController.li_ping);
+
+// 数据库连接测试
+li_router.post('/li_db/test', li_dbController.li_testDatabase);
 
 module.exports = li_router;
