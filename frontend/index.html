@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<!--
+  姓名：李佳 | 学号：23001011029 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+  说明：bilibili 模仿站 - 首页（canvas 背景动画 + 页面导航）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>bilibili 模仿站 | 23001011029 李佳</title>
+  <link rel="stylesheet" href="./css/li_index.css">
+</head>
+<body>
+  <!-- 背景动画画布 -->
+  <canvas id="li_bgCanvas" class="li_bg-canvas"></canvas>
+
+  <div class="li_wrap">
+    <header class="li_header">
+      <div class="li_logo">bilibili</div>
+      <div class="li_slogan">干杯！( ゜- ゜)つロ —— 23001011029 李佳 的模仿练习站</div>
+    </header>
+
+    <!-- 项目信息 -->
+    <section class="li_info-card">
+      <h1 class="li_project-name">bilibili 模仿站</h1>
+      <p class="li_project-desc">
+        项目类别：<span class="li_tag">模仿</span>
+        技术栈：原生 HTML / CSS / JavaScript + Node.js + Express + MySQL
+      </p>
+      <ul class="li_author">
+        <li>姓名：<strong>李佳</strong></li>
+        <li>学号：<strong>23001011029</strong></li>
+        <li>端口：<strong>1029</strong></li>
+      </ul>
+    </section>
+
+    <!-- 页面导航 -->
+    <section class="li_nav-section">
+      <h2 class="li_section-title">页面导航</h2>
+      <div class="li_nav-list">
+        <a class="li_nav-item" href="./index.html">
+          <span class="li_nav-icon">🏠</span>
+          <span class="li_nav-text">
+            <strong>首页</strong>
+            <small>index.html · 项目介绍与导航</small>
+          </span>
+        </a>
+        <div class="li_nav-item li_nav-item--todo">
+          <span class="li_nav-icon">🎬</span>
+          <span class="li_nav-text">
+            <strong>视频列表</strong>
+            <small>开发中</small>
+          </span>
+        </div>
+        <div class="li_nav-item li_nav-item--todo">
+          <span class="li_nav-icon">🔥</span>
+          <span class="li_nav-text">
+            <strong>热门排行</strong>
+            <small>开发中</small>
+          </span>
+        </div>
+        <div class="li_nav-item li_nav-item--todo">
+          <span class="li_nav-icon">👤</span>
+          <span class="li_nav-text">
+            <strong>个人中心</strong>
+            <small>开发中</small>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="li_footer">
+      23001011029 李佳 · bilibili 模仿站 · 仅用于课程练习
+    </footer>
+  </div>
+
+  <script src="./js/li_index.js"></script>
+</body>
+</html>
