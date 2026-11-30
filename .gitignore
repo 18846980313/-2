@@ -9,6 +9,7 @@ backend/.env
 *.log
 npm-debug.log*
 .screenshots/
+.trae-html-share-packages/
 .DS_Store
 Thumbs.db
 
