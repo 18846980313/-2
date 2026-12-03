@@ -3,7 +3,7 @@
  * 说明：数据库连接测试页脚本，调用后端 /api/li_db/test 接口
  */
 (function () {
-  const li_API_URL = 'http://localhost:1029/api/li_db/test';
+  const li_API_URL = '/api/li_db/test';
 
   const li_form = document.getElementById('li_dbForm');
   const li_userInput = document.getElementById('li_userInput');

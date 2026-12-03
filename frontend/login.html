@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<!--
+  姓名：李佳 | 学号：23001011029 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  说明：登录页（账号 + 密码 + 图形验证码 + 记住我，登录态写入 localStorage）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录 | bilibili 模仿站 · 23001011029 李佳</title>
+  <link rel="stylesheet" href="./fonts/iconfont.css">
+  <link rel="stylesheet" href="./css/lijia.css">
+</head>
+<body>
+  <header class="li_topbar" id="li_topbar">
+    <div class="li_topbar-inner">
+      <a class="li_brand" href="./index.html">
+        <i class="iconfont icon-bilibili" aria-hidden="true"></i>
+        bilibili <small>模仿站</small>
+      </a>
+      <form class="li_search" action="./search.html" method="get">
+        <input type="text" name="kw" placeholder="搜索视频、UP主" autocomplete="off">
+        <button type="submit" class="li_search-btn" aria-label="搜索">
+          <span class="iconfont icon-sousuoxiao"></span>
+        </button>
+      </form>
+      <nav class="li_topnav">
+        <a class="li_topnav-link" href="./index.html"><i class="iconfont icon-shouye" aria-hidden="true"></i> 首页</a>
+        <a class="li_topnav-link" href="./ranking.html"><i class="iconfont icon-daohangdizhi" aria-hidden="true"></i> 排行</a>
+        <a class="li_topnav-link" href="./profile.html"><i class="iconfont icon-wode" aria-hidden="true"></i> 个人中心</a>
+        <a class="li_topnav-link li_topnav-link--active" id="li_navUser" href="./login.html">登录</a>
+        <a class="li_topnav-link" href="./about.html">关于</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="li_page">
+    <div class="li_auth-wrap">
+      <section class="li_auth-card li_fade-in">
+        <h2>欢迎回来</h2>
+        <p>登录 bilibili 模仿站，收藏喜欢的视频、记录观看历史。</p>
+
+        <form id="li_loginForm" novalidate>
+          <div class="li_form-group">
+            <label class="li_form-label" for="li_username">账号</label>
+            <input class="li_form-input" type="text" id="li_username" name="username"
+                   maxlength="20" placeholder="请输入用户名（3-20 位）" autocomplete="username">
+            <div class="li_form-error" id="li_usernameErr"></div>
+          </div>
+
+          <div class="li_form-group">
+            <label class="li_form-label" for="li_password">密码</label>
+            <input class="li_form-input" type="password" id="li_password" name="password"
+                   maxlength="30" placeholder="请输入密码（不少于 6 位）" autocomplete="current-password">
+            <div class="li_form-error" id="li_passwordErr"></div>
+          </div>
+
+          <div class="li_form-group">
+            <label class="li_form-label" for="li_captchaCode">图形验证码</label>
+            <div class="li_captcha-row">
+              <input class="li_form-input" type="text" id="li_captchaCode" name="captchaCode"
+                     maxlength="4" placeholder="4 位验证码" autocomplete="off">
+              <div class="li_captcha-img" id="li_captchaBox" title="点击刷新验证码"></div>
+            </div>
+            <div class="li_form-error" id="li_captchaErr"></div>
+          </div>
+
+          <div class="li_form-group">
+            <label class="li_checkbox-row" for="li_remember">
+              <input type="checkbox" id="li_remember">
+              <span>记住我的账号</span>
+            </label>
+          </div>
+
+          <div class="li_form-error" id="li_formError"></div>
+
+          <button class="li_btn li_btn--block" type="submit" id="li_submitBtn">登录</button>
+
+          <p class="li_form-tip">
+            还没有账号？<a class="li_auth-link" href="./register.html">立即注册</a>
+          </p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <div class="li_toast" id="li_toast"></div>
+
+  <footer class="li_site-footer">
+    <p>23001011029 李佳 · bilibili 模仿站 · 课程练习</p>
+    <p>原生 HTML / CSS / JavaScript + Node.js / Express + MySQL · 端口 1029</p>
+  </footer>
+
+  <script src="./js/li_login.js"></script>
+</body>
+</html>

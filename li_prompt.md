@@ -84,3 +84,71 @@
 （四）测试数据库链接
 创建database.html页面，输入用户名，密码，链接数据库，成功和错误都有提示。
 ```
+
+---
+
+## 2026-12-03 09:10 | DeepSeek-V4.1-Flash
+
+```text
+/spec 完成项目的规划，生成规划的文档，但不实际做，https://github.com/18846980313/-2.git
+我的项目名是bilibili的模仿与制作，根据评分标准规划项目开发文档
+```
+
+产出：`.trae/specs/plan-bilibili-clone/` 下 spec.md、tasks.md、checklist.md
+
+---
+
+## 2026-12-03 09:15 | DeepSeek-V4.1-Flash
+
+```text
+执行 .trae/specs/plan-bilibili-clone/tasks.md 的 Task 1：数据库建表与测试数据
+```
+
+---
+
+## 2026-12-03 10:30 | DeepSeek-V4.1-Flash
+
+```text
+执行 tasks.md 的 Task 6：首页/列表/详情/搜索页
+```
+
+---
+
+## 2026-12-03 10:30 | DeepSeek-V4.1-Flash
+
+```text
+执行 tasks.md 的 Task 7：登录/注册/个人中心/排行/关于/AI 页
+```
+
+
+## 2026-12-03 10:30 | DeepSeek-V4.1-Flash
+
+```text
+执行 tasks.md 的 Task 8：后台管理页与仪表盘
+```
+
+---
+
+## 2026-12-03 11:00 | DeepSeek-V4.1-Flash
+
+```text
+提供 SiliconFlow 大模型接口：POST https://api.siliconflow.cn/v1/chat/completions，
+模型 deepseek-ai/DeepSeek-V4-Flash，并给出 API Key（Key 已写入 backend/.env，
+按安全规范不在本记录中保存明文）。要求接入项目的 AI 看点摘要功能。
+```
+
+产出：`.env` 中配置 `LLM_API_URL`、`LLM_API_KEY`、`LLM_MODEL`；`/api/li_llm/summary` 实测返回 `source: "llm"`。
+
+---
+
+## 2026-12-03 11:10 | DeepSeek-V4.1-Flash
+
+```text
+（批准 spec 后）开始实施 spec：执行 tasks.md 的 Task 2-4（后端基础设施、前台接口、后台接口/统计/LLM）、
+Task 5（公共样式 lijia.css 与资源）、Task 9（文档、清理、发布），并做整体验证。
+```
+
+产出：后端 12 个控制器/6 个模型/鉴权与验证码、`frontend/css/lijia.css`、全站页面联调与浏览器验收。
+
+
+---

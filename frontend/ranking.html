@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!--
+  姓名：李佳 | 学号：23001011029 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  说明：热门排行页（按播放量展示 Top10，支持分区切换）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>热门排行 | bilibili 模仿站 · 23001011029 李佳</title>
+  <link rel="stylesheet" href="./fonts/iconfont.css">
+  <link rel="stylesheet" href="./css/lijia.css">
+</head>
+<body>
+  <header class="li_topbar" id="li_topbar">
+    <div class="li_topbar-inner">
+      <a class="li_brand" href="./index.html">
+        <i class="iconfont icon-bilibili" aria-hidden="true"></i>
+        bilibili <small>模仿站</small>
+      </a>
+      <form class="li_search" action="./search.html" method="get">
+        <input type="text" name="kw" placeholder="搜索视频、UP主" autocomplete="off">
+        <button type="submit" class="li_search-btn" aria-label="搜索">
+          <span class="iconfont icon-sousuoxiao"></span>
+        </button>
+      </form>
+      <nav class="li_topnav">
+        <a class="li_topnav-link" href="./index.html"><i class="iconfont icon-shouye" aria-hidden="true"></i> 首页</a>
+        <a class="li_topnav-link li_topnav-link--active" href="./ranking.html"><i class="iconfont icon-daohangdizhi" aria-hidden="true"></i> 排行</a>
+        <a class="li_topnav-link" href="./profile.html"><i class="iconfont icon-wode" aria-hidden="true"></i> 个人中心</a>
+        <a class="li_topnav-link" id="li_navUser" href="./login.html">登录</a>
+        <a class="li_topnav-link" href="./about.html">关于</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="li_page">
+    <div class="li_main">
+      <div class="li_breadcrumb">
+        <a href="./index.html">首页</a>
+        <span>热门排行</span>
+      </div>
+
+      <div class="li_section-head">
+        <h2>热门排行</h2>
+        <span class="li_tag">按播放量实时排序</span>
+      </div>
+
+      <div class="li_filter-bar">
+        <div class="li_sort-group" id="li_categoryTabs">
+          <div class="li_tab li_tab--active" data-id="0" role="tab" tabindex="0">全部</div>
+        </div>
+        <span class="li_page-info" id="li_rankSummary">加载中…</span>
+      </div>
+
+      <div class="li_rank-list" id="li_rankList">
+        <div class="li_empty">
+          <span class="li_loading"></span>
+          <p>正在加载排行榜…</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="li_toast" id="li_toast"></div>
+
+  <footer class="li_site-footer">
+    <p>23001011029 李佳 · bilibili 模仿站 · 课程练习</p>
+    <p>原生 HTML / CSS / JavaScript + Node.js / Express + MySQL · 端口 1029</p>
+  </footer>
+
+  <script src="./js/li_ranking.js"></script>
+</body>
+</html>

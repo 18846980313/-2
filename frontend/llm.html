@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<!--
+  姓名：李佳 | 学号：23001011029 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  说明：AI 看点实验室（选择分区与视频，调用后端 LLM 摘要接口并展示来源、耗时）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 看点实验室 | bilibili 模仿站 · 23001011029 李佳</title>
+  <link rel="stylesheet" href="./fonts/iconfont.css">
+  <link rel="stylesheet" href="./css/lijia.css">
+</head>
+<body>
+  <header class="li_topbar" id="li_topbar">
+    <div class="li_topbar-inner">
+      <a class="li_brand" href="./index.html">
+        <i class="iconfont icon-bilibili" aria-hidden="true"></i>
+        bilibili <small>模仿站</small>
+      </a>
+      <form class="li_search" action="./search.html" method="get">
+        <input type="text" name="kw" placeholder="搜索视频、UP主" autocomplete="off">
+        <button type="submit" class="li_search-btn" aria-label="搜索">
+          <span class="iconfont icon-sousuoxiao"></span>
+        </button>
+      </form>
+      <nav class="li_topnav">
+        <a class="li_topnav-link" href="./index.html"><i class="iconfont icon-shouye" aria-hidden="true"></i> 首页</a>
+        <a class="li_topnav-link" href="./ranking.html"><i class="iconfont icon-daohangdizhi" aria-hidden="true"></i> 排行</a>
+        <a class="li_topnav-link" href="./profile.html"><i class="iconfont icon-wode" aria-hidden="true"></i> 个人中心</a>
+        <a class="li_topnav-link" id="li_navUser" href="./login.html">登录</a>
+        <a class="li_topnav-link" href="./about.html">关于</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="li_page">
+    <div class="li_main">
+      <div class="li_breadcrumb">
+        <a href="./index.html">首页</a>
+        <span>AI 看点实验室</span>
+      </div>
+
+      <div class="li_section-head">
+        <h2>AI 看点实验室</h2>
+        <span class="li_tag">大模型能力演示</span>
+      </div>
+
+      <div class="li_toolbar">
+        <div class="li_flex li_flex--wrap">
+          <select id="li_categorySelect" aria-label="选择分区">
+            <option value="0">全部分区</option>
+          </select>
+          <select id="li_videoSelect" aria-label="选择视频">
+            <option value="">正在加载视频…</option>
+          </select>
+        </div>
+        <button class="li_btn" type="button" id="li_generateBtn">
+          <span class="iconfont icon-dianzan_kuai"></span> 生成 AI 看点
+        </button>
+      </div>
+
+      <div class="li_detail-panel">
+        <h3>已选视频</h3>
+        <div class="li_side-item" id="li_videoPreview">
+          <img src="images/covers/c1.jpg" alt="视频封面">
+          <div>
+            <h4>正在加载视频列表…</h4>
+            <p>选择分区与视频后，点击「生成 AI 看点」</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="li_result li_result--idle" id="li_status">
+        请选择一条视频，然后点击「生成 AI 看点」。
+      </div>
+
+      <section class="li_ai-card" id="li_aiCard" hidden>
+        <h3>
+          <span class="iconfont icon-dianzan_kuai"></span>
+          AI 看点
+          <span class="li_tag" id="li_sourceTag">本地降级</span>
+        </h3>
+        <div id="li_summaryText"></div>
+        <p class="li_form-tip">
+          本次生成耗时：<span id="li_elapsed">0</span> ms ·
+          接口：POST /api/li_llm/summary
+        </p>
+      </section>
+
+      <p class="li_form-tip">
+        说明：后端优先调用环境变量中配置的大模型；未配置密钥、请求超时或接口异常时，
+        自动降级为基于标题、分区、标签与互动数据生成的本地摘要，并在上方标注来源。
+      </p>
+    </div>
+  </main>
+
+  <div class="li_toast" id="li_toast"></div>
+
+  <footer class="li_site-footer">
+    <p>23001011029 李佳 · bilibili 模仿站 · 课程练习</p>
+    <p>原生 HTML / CSS / JavaScript + Node.js / Express + MySQL · 端口 1029</p>
+  </footer>
+
+  <script src="./js/li_llm.js"></script>
+</body>
+</html>

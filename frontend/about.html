@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<!--
+  姓名：李佳 | 学号：23001011029 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  说明：关于页（项目介绍、技术栈、页面清单、JS 效果与动画、AI 能力、评分项说明）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>关于项目 | bilibili 模仿站 · 23001011029 李佳</title>
+  <link rel="stylesheet" href="./fonts/iconfont.css">
+  <link rel="stylesheet" href="./css/lijia.css">
+</head>
+<body>
+  <header class="li_topbar" id="li_topbar">
+    <div class="li_topbar-inner">
+      <a class="li_brand" href="./index.html">
+        <i class="iconfont icon-bilibili" aria-hidden="true"></i>
+        bilibili <small>模仿站</small>
+      </a>
+      <form class="li_search" action="./search.html" method="get">
+        <input type="text" name="kw" placeholder="搜索视频、UP主" autocomplete="off">
+        <button type="submit" class="li_search-btn" aria-label="搜索">
+          <span class="iconfont icon-sousuoxiao"></span>
+        </button>
+      </form>
+      <nav class="li_topnav">
+        <a class="li_topnav-link" href="./index.html"><i class="iconfont icon-shouye" aria-hidden="true"></i> 首页</a>
+        <a class="li_topnav-link" href="./ranking.html"><i class="iconfont icon-daohangdizhi" aria-hidden="true"></i> 排行</a>
+        <a class="li_topnav-link" href="./profile.html"><i class="iconfont icon-wode" aria-hidden="true"></i> 个人中心</a>
+        <a class="li_topnav-link" id="li_navUser" href="./login.html">登录</a>
+        <a class="li_topnav-link li_topnav-link--active" href="./about.html">关于</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="li_page">
+    <div class="li_main">
+      <div class="li_breadcrumb">
+        <a href="./index.html">首页</a>
+        <span>关于项目</span>
+      </div>
+
+      <section class="li_info-card li_fade-in">
+        <h1 class="li_project-name">bilibili 的模仿与制作</h1>
+        <p class="li_project-desc">
+          本项目以哔哩哔哩 PC 端为模仿对象，完成首页、列表、详情、搜索、登录、注册、个人中心、排行、
+          关于与 AI 看点实验室等前台页面，并配套后台管理与数据可视化。全站采用原生
+          HTML / CSS / JavaScript 编写，后端使用 Node.js + Express，数据持久化使用 MySQL，
+          不使用任何前端框架与 CDN 资源。
+        </p>
+        <ul class="li_author">
+          <li>姓名：<strong>李佳</strong></li>
+          <li>学号：<strong>23001011029</strong></li>
+          <li>端口：<strong>1029</strong></li>
+          <li>大模型：<strong>DeepSeek-V4.1-Flash</strong></li>
+        </ul>
+        <p class="li_form-tip">发布地址：<code id="li_repoUrl">加载中…</code></p>
+      </section>
+
+      <section class="li_section">
+        <div class="li_section-head">
+          <h2>项目概览</h2>
+        </div>
+        <div class="li_stat-cards">
+          <div class="li_stat-card">
+            <strong>10</strong>
+            <span>前台页面</span>
+          </div>
+          <div class="li_stat-card">
+            <strong>1</strong>
+            <span>后台管理与仪表盘</span>
+          </div>
+          <div class="li_stat-card">
+            <strong>8</strong>
+            <span>JavaScript 效果</span>
+          </div>
+          <div class="li_stat-card">
+            <strong>4</strong>
+            <span>动画（canvas / transition / animation）</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="li_section">
+        <div class="li_section-head">
+          <h2>技术栈</h2>
+        </div>
+        <div class="li_detail-panel">
+          <h3>前端</h3>
+          <p>原生 HTML5 语义化结构、CSS3 设计令牌与响应式布局、原生 JavaScript（ES6+，无框架、无 CDN）。</p>
+          <p>
+            <span class="li_tag">HTML5</span>
+            <span class="li_tag">CSS3</span>
+            <span class="li_tag">JavaScript</span>
+            <span class="li_tag">Fetch API</span>
+            <span class="li_tag">localStorage</span>
+          </p>
+          <h3>后端</h3>
+          <p>Node.js + Express，RESTful + MVC 分层，JWT 鉴权，bcryptjs 密码哈希，SVG 图形验证码，服务端代理调用大模型。</p>
+          <p>
+            <span class="li_tag">Node.js</span>
+            <span class="li_tag">Express</span>
+            <span class="li_tag">JWT</span>
+            <span class="li_tag">bcryptjs</span>
+          </p>
+          <h3>数据与部署</h3>
+          <p>MySQL 关系型数据库（用户、分区、视频、评论四张表），Express 静态托管前端资源，统一端口 1029。</p>
+          <p>
+            <span class="li_tag">MySQL</span>
+            <span class="li_tag">Express static</span>
+            <span class="li_tag">GitHub</span>
+          </p>
+        </div>
+      </section>
+
+      <section class="li_section">
+        <div class="li_section-head">
+          <h2>页面清单</h2>
+          <span class="li_page-info">共 11 个页面</span>
+        </div>
+        <table class="li_table">
+          <thead>
+            <tr>
+              <th>序号</th>
+              <th>文件</th>
+              <th>页面名称</th>
+              <th>主要功能</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>index.html</td><td>首页</td><td>轮播图、分区 Tab、推荐列表、canvas 粒子背景</td></tr>
+            <tr><td>2</td><td>list.html</td><td>分区列表</td><td>按分区筛选、卡片列表、分页与排序</td></tr>
+            <tr><td>3</td><td>detail.html</td><td>视频详情</td><td>URL 传参、播放占位、点赞收藏、评论、AI 看点</td></tr>
+            <tr><td>4</td><td>search.html</td><td>搜索结果</td><td>关键词搜索、结果过滤、搜索历史</td></tr>
+            <tr><td>5</td><td>login.html</td><td>登录</td><td>图形验证码、表单校验、token 登录态</td></tr>
+            <tr><td>6</td><td>register.html</td><td>注册</td><td>正则校验、用户名唯一性提示</td></tr>
+            <tr><td>7</td><td>profile.html</td><td>个人中心</td><td>用户信息、收藏、观看历史、退出登录</td></tr>
+            <tr><td>8</td><td>ranking.html</td><td>热门排行</td><td>播放量 Top10、分区切换</td></tr>
+            <tr><td>9</td><td>about.html</td><td>关于项目</td><td>项目介绍、技术栈、评分项说明</td></tr>
+            <tr><td>10</td><td>llm.html</td><td>AI 看点实验室</td><td>选择视频生成 AI 看点，展示来源与耗时</td></tr>
+            <tr><td>11</td><td>admin.html</td><td>后台管理</td><td>视频 / 分区 / 用户 / 评论管理 + ECharts 仪表盘</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="li_section">
+        <div class="li_section-head">
+          <h2>8 个 JavaScript 效果</h2>
+        </div>
+        <table class="li_table">
+          <thead>
+            <tr>
+              <th>序号</th>
+              <th>效果</th>
+              <th>所在页面</th>
+              <th>实现说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>轮播图</td><td>index.html</td><td>定时切换 + 指示点点击，轨道 transform 过渡</td></tr>
+            <tr><td>2</td><td>分区 Tab 切换</td><td>index.html / list.html</td><td>点击切换分区与高亮状态，重新请求列表</td></tr>
+            <tr><td>3</td><td>搜索过滤</td><td>search.html</td><td>关键词请求搜索接口，结果卡片渲染与空状态</td></tr>
+            <tr><td>4</td><td>滚动监听</td><td>全站</td><td>监听 scroll，页头吸顶加深、返回顶部按钮显隐</td></tr>
+            <tr><td>5</td><td>localStorage 持久化</td><td>全站</td><td>登录态、收藏、点赞、观看历史、搜索历史</td></tr>
+            <tr><td>6</td><td>表单校验</td><td>login.html / register.html</td><td>用户名、邮箱、密码、验证码正则校验与错误提示</td></tr>
+            <tr><td>7</td><td>分页组件</td><td>list.html / search.html</td><td>页码切换、上一页 / 下一页、总数展示</td></tr>
+            <tr><td>8</td><td>点赞 / 收藏交互</td><td>detail.html</td><td>按钮状态切换并同步写入 localStorage</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="li_section">
+        <div class="li_section-head">
+          <h2>4 处动画</h2>
+        </div>
+        <table class="li_table">
+          <thead>
+            <tr>
+              <th>序号</th>
+              <th>动画</th>
+              <th>技术</th>
+              <th>说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>canvas 粒子背景</td><td>Canvas + requestAnimationFrame</td><td>粒子漂浮、近距连线、鼠标跟随高亮</td></tr>
+            <tr><td>2</td><td>卡片 hover 过渡</td><td>CSS transition</td><td>视频卡片上浮、封面缩放、粉色投影</td></tr>
+            <tr><td>3</td><td>轮播指示点呼吸</td><td>CSS animation</td><td>li_breathe 关键帧，1.5s 循环缩放与透明度变化</td></tr>
+            <tr><td>4</td><td>骨架屏 / 内容淡入</td><td>CSS animation</td><td>li_shimmer 扫光、li_fadeUp 上浮淡入</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="li_section">
+        <div class="li_section-head">
+          <h2>AI 能力说明</h2>
+        </div>
+        <section class="li_ai-card">
+          <h3><span class="iconfont icon-dianzan_kuai"></span> 视频 AI 看点摘要</h3>
+          <p>
+            详情页与 AI 看点实验室通过本项目后端接口 <code>/api/li_llm/summary</code> 请求摘要，
+            由服务端代理调用 OpenAI 兼容的大模型接口；密钥仅保存在后端环境变量中，前端不可见。
+          </p>
+          <p>
+            未配置密钥、调用超时或接口异常时，服务端自动降级为基于标题、分区、标签、简介与互动数据的本地摘要，
+            并在页面标注来源为「本地降级」，保证演示环境始终可用。
+          </p>
+          <p>
+            提问与开发过程记录在项目根目录 <code>li_prompt.md</code>，数据库与接口变更分别记录在
+            <code>li_database.md</code> 与 <code>li_interface.md</code>。
+          </p>
+        </section>
+      </section>
+
+      <section class="li_section">
+        <div class="li_section-head">
+          <h2>评分项说明</h2>
+        </div>
+        <table class="li_table">
+          <thead>
+            <tr>
+              <th>评分维度</th>
+              <th>本项目对应实现</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>选题与规划</td><td>哔哩哔哩 PC 端模仿，完整页面清单、接口清单、数据库与开发计划</td></tr>
+            <tr><td>页面与美观</td><td>11 个页面统一暗色主题设计令牌，页头 / 主体 / 页脚结构完整</td></tr>
+            <tr><td>目录与规范</td><td>frontend / backend 分离，css、js、images、fonts 分类，li_ 前缀命名</td></tr>
+            <tr><td>静态资源与图标</td><td>封面、头像、banner 与 iconfont 全部本地化，无 CDN</td></tr>
+            <tr><td>列表与详情</td><td>Grid / Flex 布局，详情页 URL 传参与更丰富的信息展示</td></tr>
+            <tr><td>JS 效果与动画</td><td>8 个交互效果 + 4 处动画，覆盖 canvas、transition、animation</td></tr>
+            <tr><td>数据与接口</td><td>MySQL 真实数据，RESTful 接口，统一 code / msg / data 响应</td></tr>
+            <tr><td>登录与后台</td><td>bcrypt 密码哈希、图形验证码、JWT 鉴权、后台三实体 CRUD 与统计</td></tr>
+            <tr><td>AI 辅助与 LLM</td><td>提示词记录 ≥10 条；AI 看点摘要接入大模型并具备本地降级</td></tr>
+            <tr><td>发布与文档</td><td>GitHub 发布、接口文档、数据库文档、演示视频与项目报告</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+
+  <footer class="li_site-footer">
+    <p>23001011029 李佳 · bilibili 模仿站 · 课程练习</p>
+    <p>原生 HTML / CSS / JavaScript + Node.js / Express + MySQL · 端口 1029</p>
+  </footer>
+
+  <script src="./js/li_about.js"></script>
+</body>
+</html>

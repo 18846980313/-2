@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<!--
+  姓名：李佳 | 学号：23001011029 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  说明：个人中心（用户信息、收藏统计、观看历史、账号设置；未登录跳转登录页）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人中心 | bilibili 模仿站 · 23001011029 李佳</title>
+  <link rel="stylesheet" href="./fonts/iconfont.css">
+  <link rel="stylesheet" href="./css/lijia.css">
+</head>
+<body>
+  <header class="li_topbar" id="li_topbar">
+    <div class="li_topbar-inner">
+      <a class="li_brand" href="./index.html">
+        <i class="iconfont icon-bilibili" aria-hidden="true"></i>
+        bilibili <small>模仿站</small>
+      </a>
+      <form class="li_search" action="./search.html" method="get">
+        <input type="text" name="kw" placeholder="搜索视频、UP主" autocomplete="off">
+        <button type="submit" class="li_search-btn" aria-label="搜索">
+          <span class="iconfont icon-sousuoxiao"></span>
+        </button>
+      </form>
+      <nav class="li_topnav">
+        <a class="li_topnav-link" href="./index.html"><i class="iconfont icon-shouye" aria-hidden="true"></i> 首页</a>
+        <a class="li_topnav-link" href="./ranking.html"><i class="iconfont icon-daohangdizhi" aria-hidden="true"></i> 排行</a>
+        <a class="li_topnav-link li_topnav-link--active" id="li_navUser" href="./profile.html"><i class="iconfont icon-wode" aria-hidden="true"></i> 个人中心</a>
+        <a class="li_topnav-link" href="./login.html">登录</a>
+        <a class="li_topnav-link" href="./about.html">关于</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="li_page">
+    <div class="li_main">
+      <div class="li_breadcrumb">
+        <a href="./index.html">首页</a>
+        <span>个人中心</span>
+      </div>
+
+      <div class="li_form-error" id="li_profileError"></div>
+
+      <section class="li_profile-head li_fade-in">
+        <img class="li_profile-avatar" id="li_avatar" src="images/avatars/a1.jpg" alt="用户头像">
+        <div>
+          <h2 class="li_title" id="li_nickname">加载中…</h2>
+          <p class="li_form-tip" id="li_meta">正在获取账号信息…</p>
+          <div class="li_flex" id="li_roleLine"></div>
+        </div>
+        <div class="li_profile-stats">
+          <div>
+            <strong id="li_favCount">0</strong>
+            <span>我的收藏</span>
+          </div>
+          <div>
+            <strong id="li_historyCount">0</strong>
+            <span>观看历史</span>
+          </div>
+          <div>
+            <strong id="li_likeCount">0</strong>
+            <span>点赞视频</span>
+          </div>
+        </div>
+        <button class="li_btn li_btn--ghost" type="button" id="li_logoutBtn">退出登录</button>
+      </section>
+
+      <div class="li_profile-tabs" id="li_tabs">
+        <div class="li_tab li_tab--active" data-tab="fav" role="tab" tabindex="0">我的收藏</div>
+        <div class="li_tab" data-tab="history" role="tab" tabindex="0">观看历史</div>
+        <div class="li_tab" data-tab="settings" role="tab" tabindex="0">账号设置</div>
+      </div>
+
+      <section class="li_profile-panel" data-panel="fav" id="li_favPanel">
+        <div class="li_section-head">
+          <h2>我的收藏</h2>
+          <span class="li_page-info">收藏数据保存在浏览器 localStorage</span>
+        </div>
+        <div id="li_favList"></div>
+      </section>
+
+      <section class="li_profile-panel" data-panel="history" id="li_historyPanel" hidden>
+        <div class="li_section-head">
+          <h2>观看历史</h2>
+          <button class="li_btn li_btn--ghost li_btn--sm" type="button" id="li_clearHistoryBtn">清空历史</button>
+        </div>
+        <div id="li_historyList"></div>
+      </section>
+
+      <section class="li_profile-panel" data-panel="settings" id="li_settingsPanel" hidden>
+        <div class="li_section-head">
+          <h2>账号设置</h2>
+        </div>
+        <div class="li_detail-panel" id="li_accountBox">
+          <h3>账号信息</h3>
+          <p>正在加载账号信息…</p>
+        </div>
+        <div class="li_flex li_flex--wrap" id="li_settingsActions">
+          <a class="li_btn li_btn--ghost" href="./index.html">返回首页</a>
+          <a class="li_btn li_btn--ghost" href="./llm.html">前往 AI 看点实验室</a>
+          <button class="li_btn li_btn--danger" type="button" id="li_logoutBtn2">退出登录</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="li_toast" id="li_toast"></div>
+
+  <footer class="li_site-footer">
+    <p>23001011029 李佳 · bilibili 模仿站 · 课程练习</p>
+    <p>原生 HTML / CSS / JavaScript + Node.js / Express + MySQL · 端口 1029</p>
+  </footer>
+
+  <script src="./js/li_profile.js"></script>
+</body>
+</html>

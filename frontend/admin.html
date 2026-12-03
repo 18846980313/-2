@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<!--
+  姓名：李佳 | 学号：23001011029 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  说明：bilibili 模仿站后台管理页（仪表盘 / 视频 / 分区 / 用户 / 评论 单页 Tab）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>后台管理 | bilibili 模仿站 · 23001011029 李佳</title>
+  <link rel="stylesheet" href="./fonts/iconfont.css">
+  <link rel="stylesheet" href="./css/lijia.css">
+</head>
+<body>
+  <div class="li_admin-layout">
+    <!-- 左侧导航 -->
+    <aside class="li_admin-side">
+      <a class="li_brand" href="./index.html">
+        <span class="iconfont icon-bilibili"></span>
+        bilibili<small>admin</small>
+      </a>
+      <nav class="li_admin-nav" id="li_adminNav">
+        <a class="li_admin-nav-item is-active" href="javascript:;" data-panel="dashboard">
+          <span class="iconfont icon-shouye"></span>仪表盘
+        </a>
+        <a class="li_admin-nav-item" href="javascript:;" data-panel="video">
+          <span class="iconfont icon-bilibili"></span>视频管理
+        </a>
+        <a class="li_admin-nav-item" href="javascript:;" data-panel="category">
+          <span class="iconfont icon-gengduo"></span>分区管理
+        </a>
+        <a class="li_admin-nav-item" href="javascript:;" data-panel="user">
+          <span class="iconfont icon-wode"></span>用户管理
+        </a>
+        <a class="li_admin-nav-item" href="javascript:;" data-panel="comment">
+          <span class="iconfont icon-pingguo"></span>评论管理
+        </a>
+        <a class="li_admin-nav-item" href="./index.html">
+          <span class="iconfont icon-fanhui"></span>返回前台
+        </a>
+      </nav>
+      <p class="li_form-tip">李佳 · 23001011029<br>bilibili 模仿站后台</p>
+    </aside>
+
+    <!-- 右侧主区 -->
+    <main class="li_admin-main">
+      <header class="li_admin-topbar">
+        <h1 id="li_panelTitle">仪表盘</h1>
+        <div class="li_flex">
+          <span class="li_avatar">
+            <img id="li_adminAvatar" src="./images/avatars/a1.jpg" alt="管理员头像">
+          </span>
+          <span id="li_adminName">管理员</span>
+          <button type="button" class="li_btn li_btn--ghost li_btn--sm" id="li_logoutBtn">退出</button>
+        </div>
+      </header>
+
+      <!-- 仪表盘 -->
+      <section data-panel="dashboard">
+        <div class="li_stat-cards">
+          <div class="li_stat-card">
+            <strong id="li_statVideos">-</strong>
+            <span>总视频数</span>
+          </div>
+          <div class="li_stat-card">
+            <strong id="li_statUsers">-</strong>
+            <span>总用户数</span>
+          </div>
+          <div class="li_stat-card">
+            <strong id="li_statComments">-</strong>
+            <span>总评论数</span>
+          </div>
+          <div class="li_stat-card">
+            <strong id="li_statViews">-</strong>
+            <span>总播放量</span>
+          </div>
+        </div>
+        <div class="li_chart-box">
+          <h3>各分区视频数量</h3>
+          <div id="li_chartCategory"></div>
+        </div>
+        <div class="li_chart-box">
+          <h3>近 7 天新增视频</h3>
+          <div id="li_chartRecent"></div>
+        </div>
+      </section>
+
+      <!-- 视频管理 -->
+      <section data-panel="video" hidden>
+        <div class="li_toolbar">
+          <div class="li_flex li_flex--wrap">
+            <input type="search" id="li_videoKw" placeholder="搜索视频标题 / 标签，回车查询">
+            <button type="button" class="li_btn li_btn--ghost li_btn--sm" id="li_videoSearchBtn">
+              <span class="iconfont icon-sousuoxiao"></span>搜索
+            </button>
+          </div>
+          <button type="button" class="li_btn" id="li_videoAddBtn">
+            <span class="iconfont icon-tianjia"></span>新增视频
+          </button>
+        </div>
+        <table class="li_table" id="li_videoTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>封面</th>
+              <th>标题</th>
+              <th>分区</th>
+              <th>作者</th>
+              <th>播放量</th>
+              <th>时长</th>
+              <th>发布时间</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="li_videoTbody"></tbody>
+        </table>
+        <div class="li_empty" id="li_videoEmpty" hidden>
+          <span class="iconfont icon-bilibili"></span>
+          <p>暂无视频数据</p>
+          <small>可以点击右上角「新增视频」创建一条记录</small>
+        </div>
+        <div class="li_pagination" id="li_videoPager"></div>
+      </section>
+
+      <!-- 分区管理 -->
+      <section data-panel="category" hidden>
+        <div class="li_toolbar">
+          <div class="li_flex li_flex--wrap">
+            <input type="search" id="li_categoryKw" placeholder="搜索分区名称 / 标识，回车查询">
+            <button type="button" class="li_btn li_btn--ghost li_btn--sm" id="li_categorySearchBtn">
+              <span class="iconfont icon-sousuoxiao"></span>搜索
+            </button>
+          </div>
+          <button type="button" class="li_btn" id="li_categoryAddBtn">
+            <span class="iconfont icon-tianjia"></span>新增分区
+          </button>
+        </div>
+        <table class="li_table" id="li_categoryTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>名称</th>
+              <th>标识（slug）</th>
+              <th>图标</th>
+              <th>排序</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="li_categoryTbody"></tbody>
+        </table>
+        <div class="li_empty" id="li_categoryEmpty" hidden>
+          <span class="iconfont icon-gengduo"></span>
+          <p>暂无分区数据</p>
+          <small>可以点击右上角「新增分区」创建一条记录</small>
+        </div>
+        <div class="li_pagination" id="li_categoryPager"></div>
+      </section>
+
+      <!-- 用户管理 -->
+      <section data-panel="user" hidden>
+        <div class="li_toolbar">
+          <div class="li_flex li_flex--wrap">
+            <input type="search" id="li_userKw" placeholder="搜索用户名 / 昵称 / 邮箱，回车查询">
+            <button type="button" class="li_btn li_btn--ghost li_btn--sm" id="li_userSearchBtn">
+              <span class="iconfont icon-sousuoxiao"></span>搜索
+            </button>
+          </div>
+          <button type="button" class="li_btn" id="li_userAddBtn">
+            <span class="iconfont icon-tianjia"></span>新增用户
+          </button>
+        </div>
+        <table class="li_table" id="li_userTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>头像</th>
+              <th>用户名</th>
+              <th>昵称</th>
+              <th>邮箱</th>
+              <th>角色</th>
+              <th>注册时间</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="li_userTbody"></tbody>
+        </table>
+        <div class="li_empty" id="li_userEmpty" hidden>
+          <span class="iconfont icon-wode"></span>
+          <p>暂无用户数据</p>
+          <small>可以点击右上角「新增用户」创建一条记录</small>
+        </div>
+        <div class="li_pagination" id="li_userPager"></div>
+      </section>
+
+      <!-- 评论管理 -->
+      <section data-panel="comment" hidden>
+        <div class="li_toolbar">
+          <div class="li_flex li_flex--wrap">
+            <input type="search" id="li_commentKw" placeholder="搜索评论内容 / 用户昵称 / 视频标题，回车查询">
+            <button type="button" class="li_btn li_btn--ghost li_btn--sm" id="li_commentSearchBtn">
+              <span class="iconfont icon-sousuoxiao"></span>搜索
+            </button>
+          </div>
+        </div>
+        <table class="li_table" id="li_commentTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>视频标题</th>
+              <th>用户昵称</th>
+              <th>评论内容</th>
+              <th>时间</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="li_commentTbody"></tbody>
+        </table>
+        <div class="li_empty" id="li_commentEmpty" hidden>
+          <span class="iconfont icon-pingguo"></span>
+          <p>暂无评论数据</p>
+          <small>可尝试更换搜索关键词</small>
+        </div>
+        <div class="li_pagination" id="li_commentPager"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 全局提示 -->
+  <div class="li_toast" id="li_toast" role="status" aria-live="polite"></div>
+
+  <!-- 新增 / 编辑共用弹窗 -->
+  <div class="li_modal" id="li_modal" role="dialog" aria-modal="true" aria-labelledby="li_modalTitle">
+    <div class="li_modal-mask" id="li_modalMask"></div>
+    <div class="li_modal-box">
+      <div class="li_modal-head">
+        <span id="li_modalTitle">新增</span>
+        <button type="button" class="li_btn li_btn--ghost li_btn--sm" id="li_modalClose">✕</button>
+      </div>
+      <form class="li_modal-body" id="li_modalForm" novalidate></form>
+      <div class="li_modal-foot">
+        <button type="button" class="li_btn li_btn--ghost" id="li_modalCancel">取消</button>
+        <button type="button" class="li_btn" id="li_modalSubmit">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/lib/echarts.min.js"></script>
+  <script src="./js/li_admin_chart.js"></script>
+  <script src="./js/li_admin.js"></script>
+</body>
+</html>

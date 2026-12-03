@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<!--
+  姓名：李佳 | 学号：23001011029 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  说明：bilibili 模仿站 - 搜索页（关键词搜索、搜索历史 chips、空态与热门分区推荐）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>搜索 | bilibili 模仿站 · 23001011029 李佳</title>
+  <link rel="stylesheet" href="./css/lijia.css">
+  <link rel="stylesheet" href="./fonts/iconfont.css">
+</head>
+<body>
+  <div class="li_page">
+    <header class="li_topbar" id="li_topbar">
+      <div class="li_topbar-inner">
+        <a class="li_brand" href="./index.html">
+          <i class="iconfont icon-bilibili" aria-hidden="true"></i>
+          bilibili <small>模仿站</small>
+        </a>
+        <form class="li_search" id="li_searchForm" action="./search.html" method="get">
+          <input type="text" id="li_searchInput" name="kw" placeholder="搜索视频、UP主" autocomplete="off" maxlength="40">
+          <button type="submit" class="li_search-btn" aria-label="搜索">
+            <i class="iconfont icon-sousuoxiao" aria-hidden="true"></i>
+          </button>
+        </form>
+        <nav class="li_topnav">
+          <a class="li_topnav-link" href="./index.html"><i class="iconfont icon-shouye" aria-hidden="true"></i> 首页</a>
+          <a class="li_topnav-link" href="./ranking.html"><i class="iconfont icon-daohangdizhi" aria-hidden="true"></i> 排行</a>
+          <a class="li_topnav-link" href="./profile.html"><i class="iconfont icon-wode" aria-hidden="true"></i> 个人中心</a>
+          <a class="li_topnav-link" href="./login.html">登录</a>
+          <a class="li_topnav-link" href="./about.html">关于</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="li_main">
+      <nav class="li_breadcrumb">
+        <a href="./index.html">首页</a>
+        <span>搜索</span>
+        <span id="li_breadcrumbKw">全部</span>
+      </nav>
+
+      <!-- 搜索历史 -->
+      <section class="li_section" id="li_historySection">
+        <div class="li_section-head">
+          <h2>搜索历史</h2>
+          <button class="li_btn li_btn--ghost li_btn--sm" id="li_clearHistory" type="button">
+            <i class="iconfont icon-shanchu" aria-hidden="true"></i> 清空
+          </button>
+        </div>
+        <div class="li_flex li_flex--wrap" id="li_historyChips"></div>
+        <div class="li_empty" id="li_historyEmpty" hidden style="padding:36px 20px;">
+          <i class="iconfont icon-sousuoxiao" aria-hidden="true"></i>
+          <p>还没有搜索记录</p>
+          <small>输入关键词搜索视频，记录会保存在本地</small>
+        </div>
+      </section>
+
+      <!-- 搜索结果 -->
+      <section class="li_section" id="li_resultSection" hidden>
+        <div class="li_section-head">
+          <h2 id="li_searchTitle">搜索结果</h2>
+          <span class="li_page-info" id="li_searchInfo"></span>
+        </div>
+        <div class="li_grid" id="li_resultGrid"></div>
+        <div class="li_empty" id="li_resultEmpty" hidden>
+          <i class="iconfont icon-sousuoxiao" aria-hidden="true"></i>
+          <p id="li_resultEmptyText">没有找到相关视频</p>
+          <small>换个关键词试试，或者去热门分区逛逛</small>
+          <p style="margin-top:16px;">
+            <a class="li_btn li_btn--sm" href="./list.html">查看全部视频</a>
+          </p>
+        </div>
+        <div class="li_pagination" id="li_pagination"></div>
+      </section>
+
+      <!-- 热门分区推荐入口 -->
+      <section class="li_section" id="li_hotSection">
+        <div class="li_section-head">
+          <h2>热门分区</h2>
+          <a href="./list.html">查看全部视频 ›</a>
+        </div>
+        <div class="li_flex li_flex--wrap" id="li_hotGrid"></div>
+      </section>
+    </main>
+
+    <footer class="li_site-footer">
+      <p>23001011029 李佳 · bilibili 模仿站 · 课程练习</p>
+      <p>项目名称：bilibili 的模仿与制作 · 类别：模仿</p>
+    </footer>
+  </div>
+
+  <button class="li_backtop" id="li_backtop" type="button" aria-label="返回顶部">↑</button>
+  <div class="li_toast" id="li_toast" role="status"></div>
+
+  <script src="./js/li_search.js"></script>
+</body>
+</html>
