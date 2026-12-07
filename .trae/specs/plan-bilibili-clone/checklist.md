@@ -25,7 +25,7 @@
 
 ## 交互与动画
 - [x] JavaScript 效果 ≥6（轮播、Tab、搜索历史、滚动监听、localStorage、表单校验、分页、点赞收藏共 8 类）
-- [x] 动画 ≥3 且覆盖 3 类：canvas 粒子、transition 悬停、animation 呼吸/骨架屏/淡入
+- [x] 动画 ≥3 且覆盖 2 类：banner 轮播 transition、悬停过渡、指示点呼吸/骨架屏 animation（首页改为 B 站高保真版式后移除 canvas）
 - [x] `readme.md` 中列明每个效果的用途、触发方式，每个动画的分类与实现方式
 
 ## 数据与接口

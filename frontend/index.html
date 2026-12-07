@@ -1,159 +1,117 @@
 <!DOCTYPE html>
 <!--
-  姓名：李佳 | 学号：23001011029 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
-  说明：bilibili 模仿站 - 首页（canvas 粒子背景 + 轮播 + 分区 Tab + 推荐视频 + 页面导航）
+  姓名：李佳 | 学号：23001011029 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  说明：bilibili 模仿站 - 首页（按 bilibili.com 高保真浅色版式：顶部导航、轮播 banner、
+        频道栏、白色推荐容器 + 4 列视频流、页脚站内导航）
 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>首页 | bilibili 模仿站 · 23001011029 李佳</title>
+  <title>哔哩哔哩 (゜-゜)つロ 干杯~ bilibili 模仿站 | 23001011029 李佳</title>
   <link rel="stylesheet" href="./css/lijia.css">
   <link rel="stylesheet" href="./fonts/iconfont.css">
 </head>
-<body>
-  <!-- 背景粒子画布 -->
-  <canvas id="li_bgCanvas" class="li_bg-canvas"></canvas>
+<body class="li_bb_page">
+  <!-- 顶部导航（吸顶） -->
+  <header class="li_bb_header" id="li_bbHeader">
+    <div class="li_bb_header-inner">
+      <a class="li_bb_logo" href="./index.html" aria-label="bilibili 模仿站首页">
+        <i class="iconfont icon-bilibili" aria-hidden="true"></i>
+        <span>bilibili</span>
+      </a>
 
-  <div class="li_page" style="position:relative;z-index:1;">
-    <header class="li_topbar" id="li_topbar">
-      <div class="li_topbar-inner">
-        <a class="li_brand" href="./index.html">
-          <i class="iconfont icon-bilibili" aria-hidden="true"></i>
-          bilibili <small>模仿站</small>
-        </a>
-        <form class="li_search" id="li_searchForm" action="./search.html" method="get">
-          <input type="text" id="li_searchInput" name="kw" placeholder="搜索视频、UP主" autocomplete="off" maxlength="40">
-          <button type="submit" class="li_search-btn" aria-label="搜索">
-            <i class="iconfont icon-sousuoxiao" aria-hidden="true"></i>
-          </button>
-        </form>
-        <nav class="li_topnav">
-          <a class="li_topnav-link li_topnav-link--active" href="./index.html"><i class="iconfont icon-shouye" aria-hidden="true"></i> 首页</a>
-          <a class="li_topnav-link" href="./ranking.html"><i class="iconfont icon-daohangdizhi" aria-hidden="true"></i> 排行</a>
-          <a class="li_topnav-link" href="./profile.html"><i class="iconfont icon-wode" aria-hidden="true"></i> 个人中心</a>
-          <a class="li_topnav-link" href="./login.html">登录</a>
-          <a class="li_topnav-link" href="./about.html">关于</a>
-        </nav>
-      </div>
-    </header>
+      <nav class="li_bb_nav" aria-label="一级导航">
+        <a class="li_bb_nav-link li_bb_nav-link--active" href="./index.html">首页</a>
+        <a class="li_bb_nav-link" href="./list.html">番剧</a>
+        <a class="li_bb_nav-link" href="./list.html">直播</a>
+        <a class="li_bb_nav-link" href="./list.html">游戏中心</a>
+        <a class="li_bb_nav-link" href="./about.html">会员购</a>
+        <a class="li_bb_nav-link" href="./list.html">漫画</a>
+        <a class="li_bb_nav-link" href="./ranking.html">赛事</a>
+        <a class="li_bb_nav-link" href="./about.html">下载客户端</a>
+      </nav>
 
-    <main class="li_main">
-      <!-- 轮播图 -->
-      <section class="li_hero">
-        <div class="li_carousel" id="li_carousel">
-          <div class="li_carousel-track" id="li_carouselTrack">
-            <a class="li_carousel-item" href="./list.html?category_id=1">
-              <img src="./images/banners/b1.jpg" alt="banner：动画分区精选">
-            </a>
-            <a class="li_carousel-item" href="./list.html?category_id=2">
-              <img src="./images/banners/b2.jpg" alt="banner：游戏分区热门">
-            </a>
-            <a class="li_carousel-item" href="./list.html?category_id=3">
-              <img src="./images/banners/b3.jpg" alt="banner：知识分区推荐">
-            </a>
-          </div>
-          <button class="li_carousel-arrow" id="li_carouselPrev" type="button" aria-label="上一张"
-            style="position:absolute;top:50%;left:14px;z-index:3;width:38px;height:38px;border:none;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font-size:22px;line-height:1;transform:translateY(-50%);">‹</button>
-          <button class="li_carousel-arrow" id="li_carouselNext" type="button" aria-label="下一张"
-            style="position:absolute;top:50%;right:14px;z-index:3;width:38px;height:38px;border:none;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font-size:22px;line-height:1;transform:translateY(-50%);">›</button>
-          <div class="li_carousel-dots" id="li_carouselDots"></div>
-        </div>
-      </section>
-
-      <!-- 分区 Tab + 推荐视频 -->
-      <section class="li_section">
-        <div class="li_category-tabs" id="li_categoryTabs">
-          <span class="li_tab li_tab--active" data-li-category="0">全部</span>
-        </div>
-        <div class="li_section-head">
-          <h2>推荐视频</h2>
-          <a href="./list.html">查看更多 ›</a>
-        </div>
-        <div class="li_grid" id="li_recommendGrid"></div>
-        <div class="li_empty" id="li_recommendEmpty" hidden>
+      <form class="li_bb_search" id="li_bbSearchForm" action="./search.html" method="get" role="search">
+        <input class="li_bb_search-input" id="li_bbSearchInput" name="kw" type="text"
+          placeholder="搜索视频、UP主" maxlength="40" autocomplete="off">
+        <button class="li_bb_search-btn" type="submit" aria-label="搜索">
           <i class="iconfont icon-sousuoxiao" aria-hidden="true"></i>
-          <p>该分区暂时还没有视频</p>
-          <small>换一个分区看看吧</small>
-        </div>
-      </section>
+        </button>
+      </form>
 
-      <!-- 页面导航 -->
-      <section class="li_section">
-        <div class="li_section-head">
-          <h2>页面导航</h2>
-          <a href="./about.html">项目介绍 ›</a>
-        </div>
-        <div class="li_nav-list" id="li_navList">
-          <a class="li_nav-item" href="./index.html">
-            <span class="li_nav-icon"><i class="iconfont icon-shouye" aria-hidden="true"></i></span>
-            <span class="li_nav-text"><strong>首页</strong><small>index.html · 轮播、分区与推荐</small></span>
-          </a>
-          <a class="li_nav-item" href="./list.html">
-            <span class="li_nav-icon"><i class="iconfont icon-daohangdizhi" aria-hidden="true"></i></span>
-            <span class="li_nav-text"><strong>视频列表</strong><small>list.html · 分区筛选、排序与分页</small></span>
-          </a>
-          <a class="li_nav-item" href="./ranking.html">
-            <span class="li_nav-icon"><i class="iconfont icon-dianzan_kuai" aria-hidden="true"></i></span>
-            <span class="li_nav-text"><strong>热门排行</strong><small>ranking.html · 播放量榜单</small></span>
-          </a>
-          <a class="li_nav-item" href="./search.html">
-            <span class="li_nav-icon"><i class="iconfont icon-sousuoxiao" aria-hidden="true"></i></span>
-            <span class="li_nav-text"><strong>搜索</strong><small>search.html · 关键词与搜索历史</small></span>
-          </a>
-          <a class="li_nav-item" href="./profile.html">
-            <span class="li_nav-icon"><i class="iconfont icon-wode" aria-hidden="true"></i></span>
-            <span class="li_nav-text"><strong>个人中心</strong><small>profile.html · 收藏与观看历史</small></span>
-          </a>
-          <a class="li_nav-item" href="./login.html">
-            <span class="li_nav-icon"><i class="iconfont icon-denglu-copy" aria-hidden="true"></i></span>
-            <span class="li_nav-text"><strong>登录</strong><small>login.html · 图形验证码登录</small></span>
-          </a>
-          <a class="li_nav-item" href="./register.html">
-            <span class="li_nav-icon"><i class="iconfont icon-tianjia" aria-hidden="true"></i></span>
-            <span class="li_nav-text"><strong>注册</strong><small>register.html · 新用户注册</small></span>
-          </a>
-          <a class="li_nav-item" href="./about.html">
-            <span class="li_nav-icon"><i class="iconfont icon-gengduo" aria-hidden="true"></i></span>
-            <span class="li_nav-text"><strong>关于</strong><small>about.html · 项目与评分说明</small></span>
-          </a>
-          <a class="li_nav-item" href="./llm.html">
-            <span class="li_nav-icon"><i class="iconfont icon-gengduo" aria-hidden="true"></i></span>
-            <span class="li_nav-text"><strong>AI 看点</strong><small>llm.html · 大模型摘要体验</small></span>
-          </a>
-          <a class="li_nav-item" href="./admin.html">
-            <span class="li_nav-icon"><i class="iconfont icon-daohangdizhi" aria-hidden="true"></i></span>
-            <span class="li_nav-text"><strong>后台管理</strong><small>admin.html · 内容与数据管理</small></span>
-          </a>
-          <a class="li_nav-item" href="./database.html">
-            <span class="li_nav-icon"><i class="iconfont icon-gengduo" aria-hidden="true"></i></span>
-            <span class="li_nav-text"><strong>数据库测试</strong><small>database.html · MySQL 连接检测</small></span>
-          </a>
-        </div>
-      </section>
+      <div class="li_bb_user">
+        <a class="li_bb_user-link" href="./about.html">大会员</a>
+        <a class="li_bb_user-link" href="./profile.html">消息</a>
+        <a class="li_bb_user-link" href="./profile.html">动态</a>
+        <a class="li_bb_user-link li_bb_user-extra" href="./profile.html">收藏</a>
+        <a class="li_bb_user-link li_bb_user-extra" href="./profile.html">历史</a>
+        <a class="li_bb_user-login" href="./login.html">登录</a>
+      </div>
+    </div>
+  </header>
 
-      <!-- 项目信息 -->
-      <section class="li_section">
-        <div class="li_info-card">
-          <h1 class="li_project-name">bilibili 的模仿与制作</h1>
-          <p class="li_project-desc">
-            项目类别：<span class="li_tag">模仿</span>
-            技术栈：原生 HTML / CSS / JavaScript + Node.js + Express + MySQL
-          </p>
-          <ul class="li_author">
-            <li>姓名：<strong>李佳</strong></li>
-            <li>学号：<strong>23001011029</strong></li>
-            <li>服务端口：<strong>1029</strong></li>
-          </ul>
-        </div>
-      </section>
-    </main>
-
-    <footer class="li_site-footer">
-      <p>23001011029 李佳 · bilibili 模仿站 · 课程练习</p>
-      <p>项目名称：bilibili 的模仿与制作 · 类别：模仿</p>
-    </footer>
+  <!-- 轮播 banner -->
+  <div class="li_bb_banner" id="li_bbBanner">
+    <a class="li_bb_banner-slide li_bb_banner-slide--active" href="./list.html?category_id=1">
+      <img src="./images/banners/b1.jpg" alt="banner：动画分区精选">
+    </a>
+    <a class="li_bb_banner-slide" href="./list.html?category_id=2">
+      <img src="./images/banners/b2.jpg" alt="banner：游戏分区热门">
+    </a>
+    <a class="li_bb_banner-slide" href="./list.html?category_id=4">
+      <img src="./images/banners/b3.jpg" alt="banner：音乐分区推荐">
+    </a>
+    <div class="li_bb_banner-dots" id="li_bbBannerDots"></div>
   </div>
+
+  <!-- 频道栏（数据库分区 + 固定常用频道，由 li_index.js 渲染） -->
+  <nav class="li_bb_channelbar" id="li_bbChannel" aria-label="频道栏目"></nav>
+
+  <!-- 推荐视频流 -->
+  <main class="li_bb_main">
+    <section class="li_bb_feed">
+      <div class="li_bb_feed-head">
+        <div class="li_bb_tabs" id="li_bbTabs" role="tablist"></div>
+        <a class="li_bb_feed-more" href="./list.html">查看更多 ›</a>
+      </div>
+      <div class="li_bb_grid" id="li_bbGrid"></div>
+      <div class="li_bb_empty" id="li_bbEmpty" hidden>
+        <i class="iconfont icon-sousuoxiao" aria-hidden="true"></i>
+        <p id="li_bbEmptyText">该分区暂时还没有视频</p>
+        <small>换一个频道看看吧</small>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="li_bb_footer">
+    <div class="li_bb_footer-inner">
+      <div class="li_bb_footer-links">
+        <a href="./about.html">关于我们</a>
+        <a href="./about.html">帮助中心</a>
+        <a href="./about.html">社区规则</a>
+        <a href="./about.html">新手指南</a>
+        <a href="./about.html">联系我们</a>
+      </div>
+      <div class="li_bb_footer-nav">
+        <span class="li_bb_footer-label">站内导航</span>
+        <a href="./index.html">首页</a>
+        <a href="./list.html">列表</a>
+        <a href="./detail.html?id=1">详情示例</a>
+        <a href="./search.html">搜索</a>
+        <a href="./ranking.html">排行</a>
+        <a href="./profile.html">个人中心</a>
+        <a href="./login.html">登录</a>
+        <a href="./register.html">注册</a>
+        <a href="./about.html">关于</a>
+        <a href="./llm.html">AI 看点</a>
+        <a href="./admin.html">后台管理</a>
+        <a href="./database.html">数据库测试</a>
+      </div>
+      <p class="li_bb_footer-copy">© 2026 bilibili 模仿站 · 课程练习 · 姓名：李佳 学号：23001011029</p>
+    </div>
+  </footer>
 
   <button class="li_backtop" id="li_backtop" type="button" aria-label="返回顶部">↑</button>
   <div class="li_toast" id="li_toast" role="status"></div>

@@ -1,13 +1,45 @@
 /**
- * 姓名：李佳 | 学号：23001011029 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
- * 说明：首页脚本（canvas 粒子背景、轮播、分区 Tab、推荐列表、滚动监听、搜索校验）
+ * 姓名：李佳 | 学号：23001011029 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：首页脚本（bilibili 高保真版式：banner 轮播、频道栏、分区 Tab、4 列视频流、
+ *       滚动吸顶、返回顶部、搜索跳转）
  */
 (function () {
   'use strict';
 
-  var li_toastTimer = null;
+  /* ==================== 频道配置 ==================== */
+  // 频道展示顺序：数据库分区 + 真实站常用固定频道
+  var li_CHANNEL_ORDER = [
+    '动态', '热门', '番剧', '电影', '国创', '电视剧', '综艺', '纪录片',
+    '动画', '游戏', '鬼畜', '音乐', '舞蹈', '知识', '科技', '生活'
+  ];
 
-  /** 转义 HTML 特殊字符，防止注入 */
+  // 频道图标与配色（使用本地 iconfont 中已有的类名）
+  var li_CHANNEL_STYLE = {
+    '动态': { icon: 'icon-daohangdizhi', color: '#FF6699' },
+    '热门': { icon: 'icon-dianzan_kuai', color: '#FF9765' },
+    '番剧': { icon: 'icon-sharpicons_ice-cream', color: '#FF6699' },
+    '电影': { icon: 'icon-sharpicons_fried-potatoes', color: '#FF7F24' },
+    '国创': { icon: 'icon-bilibili', color: '#FF6699' },
+    '电视剧': { icon: 'icon-sharpicons_meat', color: '#00AEEC' },
+    '综艺': { icon: 'icon-sharpicons_margarita', color: '#FF6699' },
+    '纪录片': { icon: 'icon-sharpicons_cherries', color: '#00AEEC' },
+    '动画': { icon: 'icon-shoucang', color: '#00AEEC' },
+    '游戏': { icon: 'icon-tianjia', color: '#FF6699' },
+    '鬼畜': { icon: 'icon-guanzhu', color: '#FF6699' },
+    '音乐': { icon: 'icon-weixin', color: '#FF6699' },
+    '舞蹈': { icon: 'icon-wode', color: '#FF6699' },
+    '知识': { icon: 'icon-sousuoxiao', color: '#00AEEC' },
+    '科技': { icon: 'icon-gengduo', color: '#00AEEC' },
+    '生活': { icon: 'icon-shouye', color: '#FF6699' }
+  };
+
+  var li_toastTimer = null;
+  var li_currentCategory = 0;
+  var li_categories = [];
+  var li_channelNameToId = {};
+
+  /* ==================== 工具函数 ==================== */
+  /** 转义 HTML 特殊字符 */
   function li_esc(li_val) {
     return String(li_val == null ? '' : li_val).replace(/[&<>"']/g, function (li_ch) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[li_ch];
@@ -30,6 +62,12 @@
     return './' + li_s.replace(/^\.\//, '');
   }
 
+  /** 取昵称首字，用于小头像占位 */
+  function li_firstChar(li_name) {
+    var li_text = String(li_name == null ? '' : li_name).trim();
+    return li_text ? li_text.charAt(0) : 'UP';
+  }
+
   /** 轻提示 */
   function li_toast(li_msg) {
     var li_el = document.getElementById('li_toast');
@@ -42,7 +80,7 @@
     }, 2200);
   }
 
-  /** 统一请求封装 */
+  /** 统一请求封装：成功打印响应，失败打印错误 */
   function li_api(li_url, li_options) {
     return fetch(li_url, li_options || {})
       .then(function (li_resp) {
@@ -50,195 +88,169 @@
         return li_resp.json();
       })
       .then(function (li_json) {
-        console.log('[li_api] ' + li_url, li_json);
+        console.log('[li_index] ' + li_url, li_json);
         if (li_json.code !== 0) throw new Error(li_json.msg || '接口返回异常');
         return li_json.data;
       });
   }
 
-  /** 卡片骨架屏 */
-  function li_skeletonCard() {
-    return '<div>' +
-      '<div class="li_skeleton" style="aspect-ratio:16/9;border-radius:12px"></div>' +
-      '<div class="li_skeleton" style="height:16px;margin:12px 0 8px"></div>' +
-      '<div class="li_skeleton" style="height:16px;width:70%"></div>' +
-      '</div>';
+  /* ==================== 频道栏 / 分区 Tab ==================== */
+  function li_renderChannels() {
+    var li_box = document.getElementById('li_bbChannel');
+    if (!li_box) return;
+
+    var li_html = '';
+    li_CHANNEL_ORDER.forEach(function (li_name) {
+      var li_style = li_CHANNEL_STYLE[li_name] || { icon: 'icon-gengduo', color: '#61666D' };
+      var li_catId = li_channelNameToId[li_name] || 0;
+      var li_icon = '<i class="iconfont ' + li_style.icon + '" style="color:' + li_style.color + '" aria-hidden="true"></i>';
+      var li_label = '<span>' + li_esc(li_name) + '</span>';
+      var li_active = li_catId && li_catId === li_currentCategory ? ' li_bb_channel--active' : '';
+
+      if (li_catId) {
+        li_html += '<button type="button" class="li_bb_channel' + li_active + '" data-li-channel="' + li_catId + '">' +
+          li_icon + li_label + '</button>';
+      } else {
+        // 数据库中没有对应分区时，跳转到列表页 / 排行页
+        var li_href = li_name === '热门' ? './ranking.html' : './list.html';
+        li_html += '<a class="li_bb_channel" href="' + li_href + '">' + li_icon + li_label + '</a>';
+      }
+    });
+
+    li_box.innerHTML = li_html;
   }
 
-  /** 视频卡片 HTML */
+  function li_renderTabs() {
+    var li_box = document.getElementById('li_bbTabs');
+    if (!li_box) return;
+
+    var li_html = '<button type="button" class="li_bb_tab' +
+      (li_currentCategory === 0 ? ' li_bb_tab--active' : '') +
+      '" data-li-tab="0" role="tab">推荐</button>';
+
+    li_categories.forEach(function (li_c) {
+      li_html += '<button type="button" class="li_bb_tab' +
+        (Number(li_c.li_id) === li_currentCategory ? ' li_bb_tab--active' : '') +
+        '" data-li-tab="' + li_c.li_id + '" role="tab">' + li_esc(li_c.li_name) + '</button>';
+    });
+
+    li_box.innerHTML = li_html;
+  }
+
+  function li_selectCategory(li_id) {
+    li_id = Number(li_id) || 0;
+    if (li_id === li_currentCategory) return;
+    li_currentCategory = li_id;
+    li_renderChannels();
+    li_renderTabs();
+    li_loadVideos(li_id);
+  }
+
+  /* ==================== 视频流 ==================== */
   function li_cardHtml(li_v) {
-    return '<a class="li_video-card li_fade-in" href="./detail.html?id=' + encodeURIComponent(li_v.li_id) + '">' +
-      '<div class="li_video-cover">' +
-      '<img src="' + li_img(li_v.li_cover) + '" alt="' + li_esc(li_v.li_title) + '" loading="lazy">' +
-      '<span class="li_video-duration">' + li_esc(li_v.li_duration || '') + '</span>' +
+    return '<a class="li_bb_card" href="./detail.html?id=' + encodeURIComponent(li_v.li_id) + '">' +
+      '<div class="li_bb_card-cover">' +
+        '<img src="' + li_img(li_v.li_cover) + '" alt="' + li_esc(li_v.li_title) + '" loading="lazy">' +
+        '<span class="li_bb_card-duration">' + li_esc(li_v.li_duration || '') + '</span>' +
+        '<div class="li_bb_card-mask">' +
+          '<span><i class="iconfont icon-bilibili" aria-hidden="true"></i>' + li_count(li_v.li_views) + '</span>' +
+          '<span><i class="iconfont icon-gengduo" aria-hidden="true"></i>' + li_count(li_v.li_danmaku) + '</span>' +
+        '</div>' +
       '</div>' +
-      '<div class="li_video-body">' +
-      '<h3 class="li_video-title">' + li_esc(li_v.li_title) + '</h3>' +
-      '<div class="li_video-meta">' +
-      '<span class="li_video-stat">▶ ' + li_count(li_v.li_views) + '</span>' +
-      '<span class="li_video-stat">弹幕 ' + li_count(li_v.li_danmaku) + '</span>' +
-      '</div>' +
-      '<div class="li_video-meta">' +
-      '<span class="li_video-stat"><i class="iconfont icon-wode" aria-hidden="true"></i>' + li_esc(li_v.li_author_name || '未知UP主') + '</span>' +
-      '<span class="li_video-stat">' + li_esc(li_v.li_category_name || '') + '</span>' +
-      '</div>' +
-      '</div>' +
-      '</a>';
+      '<h3 class="li_bb_card-title">' + li_esc(li_v.li_title) + '</h3>' +
+      '<p class="li_bb_card-up">' +
+        '<span class="li_bb_card-avatar">' + li_esc(li_firstChar(li_v.li_author_name)) + '</span>' +
+        '<span class="li_bb_card-upname">' + li_esc(li_v.li_author_name || '未知UP主') + '</span>' +
+      '</p>' +
+    '</a>';
   }
 
-  /* ==================== canvas 粒子背景 ==================== */
-  function li_initCanvas() {
-    var li_canvas = document.getElementById('li_bgCanvas');
-    if (!li_canvas) return;
-    var li_ctx = li_canvas.getContext('2d');
-    var li_width = 0;
-    var li_height = 0;
-    var li_dpr = 1;
-    var li_particles = [];
-    var li_mouse = { x: -9999, y: -9999 };
-    var li_COLORS = ['#fb7299', '#00aeec', '#ffffff'];
-    var li_LINK_DISTANCE = 130;
-    var li_MOUSE_DISTANCE = 160;
-
-    function li_resize() {
-      li_dpr = window.devicePixelRatio || 1;
-      li_width = window.innerWidth;
-      li_height = window.innerHeight;
-      li_canvas.width = li_width * li_dpr;
-      li_canvas.height = li_height * li_dpr;
-      li_ctx.setTransform(li_dpr, 0, 0, li_dpr, 0, 0);
+  function li_renderSkeleton() {
+    var li_grid = document.getElementById('li_bbGrid');
+    if (!li_grid) return;
+    var li_html = '';
+    for (var li_i = 0; li_i < 8; li_i++) {
+      li_html += '<div class="li_bb_card li_bb_card--skeleton">' +
+        '<div class="li_skeleton li_bb_skeleton-cover"></div>' +
+        '<div class="li_skeleton li_bb_skeleton-line"></div>' +
+        '<div class="li_skeleton li_bb_skeleton-line li_bb_skeleton-line--short"></div>' +
+        '</div>';
     }
-
-    function li_particleCount() {
-      var li_area = li_width * li_height;
-      return Math.min(100, Math.max(36, Math.round(li_area / 18000)));
-    }
-
-    function li_createParticle() {
-      return {
-        x: Math.random() * li_width,
-        y: Math.random() * li_height,
-        vx: (Math.random() - 0.5) * 0.45,
-        vy: (Math.random() - 0.5) * 0.45,
-        r: Math.random() * 1.8 + 0.8,
-        color: li_COLORS[Math.floor(Math.random() * li_COLORS.length)]
-      };
-    }
-
-    function li_initParticles() {
-      li_particles = [];
-      var li_total = li_particleCount();
-      for (var li_i = 0; li_i < li_total; li_i++) {
-        li_particles.push(li_createParticle());
-      }
-    }
-
-    function li_draw() {
-      li_ctx.clearRect(0, 0, li_width, li_height);
-
-      li_particles.forEach(function (li_p) {
-        li_p.x += li_p.vx;
-        li_p.y += li_p.vy;
-        if (li_p.x < 0 || li_p.x > li_width) li_p.vx *= -1;
-        if (li_p.y < 0 || li_p.y > li_height) li_p.vy *= -1;
-
-        li_ctx.beginPath();
-        li_ctx.arc(li_p.x, li_p.y, li_p.r, 0, Math.PI * 2);
-        li_ctx.fillStyle = li_p.color;
-        li_ctx.globalAlpha = 0.7;
-        li_ctx.fill();
-      });
-
-      for (var li_i = 0; li_i < li_particles.length; li_i++) {
-        for (var li_j = li_i + 1; li_j < li_particles.length; li_j++) {
-          var li_a = li_particles[li_i];
-          var li_b = li_particles[li_j];
-          var li_dist = Math.hypot(li_a.x - li_b.x, li_a.y - li_b.y);
-          if (li_dist < li_LINK_DISTANCE) {
-            li_ctx.beginPath();
-            li_ctx.moveTo(li_a.x, li_a.y);
-            li_ctx.lineTo(li_b.x, li_b.y);
-            li_ctx.strokeStyle = 'rgba(251, 114, 153, 0.32)';
-            li_ctx.globalAlpha = 1 - li_dist / li_LINK_DISTANCE;
-            li_ctx.lineWidth = 0.6;
-            li_ctx.stroke();
-          }
-        }
-      }
-
-      li_particles.forEach(function (li_p) {
-        var li_md = Math.hypot(li_p.x - li_mouse.x, li_p.y - li_mouse.y);
-        if (li_md < li_MOUSE_DISTANCE) {
-          li_ctx.beginPath();
-          li_ctx.moveTo(li_p.x, li_p.y);
-          li_ctx.lineTo(li_mouse.x, li_mouse.y);
-          li_ctx.strokeStyle = 'rgba(0, 174, 236, 0.42)';
-          li_ctx.globalAlpha = 1 - li_md / li_MOUSE_DISTANCE;
-          li_ctx.lineWidth = 0.7;
-          li_ctx.stroke();
-        }
-      });
-
-      li_ctx.globalAlpha = 1;
-      window.requestAnimationFrame(li_draw);
-    }
-
-    li_resize();
-    li_initParticles();
-    li_draw();
-
-    window.addEventListener('resize', function () {
-      li_resize();
-      li_initParticles();
-    });
-    window.addEventListener('mousemove', function (li_e) {
-      li_mouse.x = li_e.clientX;
-      li_mouse.y = li_e.clientY;
-    });
-    window.addEventListener('mouseleave', function () {
-      li_mouse.x = -9999;
-      li_mouse.y = -9999;
-    });
+    li_grid.innerHTML = li_html;
   }
 
-  /* ==================== 轮播图 ==================== */
-  function li_initCarousel() {
-    var li_carousel = document.getElementById('li_carousel');
-    var li_track = document.getElementById('li_carouselTrack');
-    var li_dots = document.getElementById('li_carouselDots');
-    var li_prev = document.getElementById('li_carouselPrev');
-    var li_next = document.getElementById('li_carouselNext');
-    if (!li_carousel || !li_track || !li_dots) return;
+  function li_showEmpty(li_msg) {
+    var li_empty = document.getElementById('li_bbEmpty');
+    var li_text = document.getElementById('li_bbEmptyText');
+    if (li_text) li_text.textContent = li_msg;
+    if (li_empty) li_empty.hidden = false;
+  }
 
-    var li_items = li_track.querySelectorAll('.li_carousel-item');
-    var li_total = li_items.length;
+  function li_loadVideos(li_categoryId) {
+    var li_grid = document.getElementById('li_bbGrid');
+    var li_empty = document.getElementById('li_bbEmpty');
+    if (!li_grid) return;
+
+    li_renderSkeleton();
+    if (li_empty) li_empty.hidden = true;
+
+    var li_url = '/api/li_video/list?page=1&size=12';
+    if (li_categoryId) li_url += '&category_id=' + encodeURIComponent(li_categoryId);
+
+    li_api(li_url)
+      .then(function (li_data) {
+        var li_list = (li_data && li_data.list) || [];
+        if (!li_list.length) {
+          li_grid.innerHTML = '';
+          li_showEmpty('该频道暂时还没有视频');
+          return;
+        }
+        li_grid.innerHTML = li_list.map(li_cardHtml).join('');
+        console.log('[li_index] 视频流渲染完成：', li_list.length, '条');
+      })
+      .catch(function (li_err) {
+        console.error('[li_index] 视频列表加载失败：', li_err);
+        li_grid.innerHTML = '';
+        li_showEmpty('视频加载失败，请稍后重试');
+        li_toast('视频加载失败，请稍后重试');
+      });
+  }
+
+  /* ==================== banner 轮播 ==================== */
+  function li_initBanner() {
+    var li_banner = document.getElementById('li_bbBanner');
+    var li_dots = document.getElementById('li_bbBannerDots');
+    if (!li_banner || !li_dots) return;
+
+    var li_slides = li_banner.querySelectorAll('.li_bb_banner-slide');
+    var li_total = li_slides.length;
     if (!li_total) return;
+
     var li_current = 0;
     var li_timer = null;
 
     for (var li_i = 0; li_i < li_total; li_i++) {
-      var li_dot = document.createElement('button');
-      li_dot.type = 'button';
-      li_dot.className = 'li_dot' + (li_i === 0 ? ' li_dot--active' : '');
-      li_dot.setAttribute('aria-label', '第 ' + (li_i + 1) + ' 张');
-      li_dot.setAttribute('data-li-index', String(li_i));
-      li_dots.appendChild(li_dot);
+      li_dots.innerHTML += '<button type="button" class="li_bb_banner-dot' +
+        (li_i === 0 ? ' li_bb_banner-dot--active' : '') +
+        '" data-li-slide="' + li_i + '" aria-label="第 ' + (li_i + 1) + ' 张"></button>';
     }
 
-    function li_goTo(li_index) {
+    function li_show(li_index) {
       li_current = (li_index + li_total) % li_total;
-      li_track.style.transform = 'translateX(-' + li_current * 100 + '%)';
-      var li_allDots = li_dots.querySelectorAll('.li_dot');
-      for (var li_k = 0; li_k < li_allDots.length; li_k++) {
-        li_allDots[li_k].classList.toggle('li_dot--active', li_k === li_current);
+      for (var li_k = 0; li_k < li_total; li_k++) {
+        li_slides[li_k].classList.toggle('li_bb_banner-slide--active', li_k === li_current);
+      }
+      var li_allDots = li_dots.querySelectorAll('.li_bb_banner-dot');
+      for (var li_j = 0; li_j < li_allDots.length; li_j++) {
+        li_allDots[li_j].classList.toggle('li_bb_banner-dot--active', li_j === li_current);
       }
     }
 
     function li_start() {
       li_stop();
       li_timer = window.setInterval(function () {
-        li_goTo(li_current + 1);
-      }, 4000);
+        li_show(li_current + 1);
+      }, 5000);
     }
 
     function li_stop() {
@@ -248,111 +260,31 @@
       }
     }
 
-    li_prev.addEventListener('click', function () {
-      li_goTo(li_current - 1);
-      li_start();
-    });
-    li_next.addEventListener('click', function () {
-      li_goTo(li_current + 1);
-      li_start();
-    });
     li_dots.addEventListener('click', function (li_e) {
-      var li_target = li_e.target.closest('[data-li-index]');
+      var li_target = li_e.target.closest('[data-li-slide]');
       if (!li_target) return;
-      li_goTo(parseInt(li_target.getAttribute('data-li-index'), 10) || 0);
+      li_show(parseInt(li_target.getAttribute('data-li-slide'), 10) || 0);
       li_start();
     });
-    li_carousel.addEventListener('mouseenter', li_stop);
-    li_carousel.addEventListener('mouseleave', li_start);
 
-    li_goTo(0);
+    li_banner.addEventListener('mouseenter', li_stop);
+    li_banner.addEventListener('mouseleave', li_start);
+
+    li_show(0);
     li_start();
-    console.log('[li_carousel] 轮播初始化完成，共 ' + li_total + ' 张');
+    console.log('[li_index] banner 轮播初始化完成，共 ' + li_total + ' 张');
   }
 
-  /* ==================== 分区 Tab + 推荐列表 ==================== */
-  function li_initCategoryAndList() {
-    var li_tabs = document.getElementById('li_categoryTabs');
-    var li_grid = document.getElementById('li_recommendGrid');
-    var li_empty = document.getElementById('li_recommendEmpty');
-    if (!li_tabs || !li_grid || !li_empty) return;
-    var li_currentCategory = 0;
-
-    function li_setActiveTab() {
-      var li_all = li_tabs.querySelectorAll('[data-li-category]');
-      for (var li_i = 0; li_i < li_all.length; li_i++) {
-        li_all[li_i].classList.toggle('li_tab--active', parseInt(li_all[li_i].getAttribute('data-li-category'), 10) === li_currentCategory);
-      }
-    }
-
-    function li_renderSkeleton() {
-      var li_html = '';
-      for (var li_i = 0; li_i < 8; li_i++) li_html += li_skeletonCard();
-      li_grid.innerHTML = li_html;
-      li_empty.hidden = true;
-    }
-
-    function li_loadList(li_categoryId) {
-      li_renderSkeleton();
-      var li_url = '/api/li_video/list?page=1&size=8';
-      if (li_categoryId) li_url += '&category_id=' + encodeURIComponent(li_categoryId);
-
-      li_api(li_url)
-        .then(function (li_data) {
-          var li_list = li_data.list || [];
-          if (!li_list.length) {
-            li_grid.innerHTML = '';
-            li_empty.hidden = false;
-            return;
-          }
-          li_grid.innerHTML = li_list.map(li_cardHtml).join('');
-        })
-        .catch(function (li_err) {
-          console.error('推荐视频加载失败：', li_err);
-          li_grid.innerHTML = '';
-          li_empty.hidden = false;
-          li_toast('推荐视频加载失败，请稍后重试');
-        });
-    }
-
-    li_tabs.addEventListener('click', function (li_e) {
-      var li_target = li_e.target.closest('[data-li-category]');
-      if (!li_target) return;
-      var li_id = parseInt(li_target.getAttribute('data-li-category'), 10) || 0;
-      if (li_id === li_currentCategory) return;
-      li_currentCategory = li_id;
-      li_setActiveTab();
-      li_loadList(li_currentCategory);
-    });
-
-    li_api('/api/li_category/list')
-      .then(function (li_data) {
-        var li_categories = li_data.list || [];
-        var li_html = '<span class="li_tab li_tab--active" data-li-category="0">全部</span>';
-        li_categories.forEach(function (li_c) {
-          li_html += '<span class="li_tab" data-li-category="' + li_c.li_id + '">' + li_esc(li_c.li_name) + '</span>';
-        });
-        li_tabs.innerHTML = li_html;
-        console.log('[li_category] 分区加载完成：', li_categories.length, '个');
-      })
-      .catch(function (li_err) {
-        console.error('分区列表加载失败：', li_err);
-        li_toast('分区加载失败，请检查后端服务');
-      });
-
-    li_loadList(0);
-  }
-
-  /* ==================== 滚动监听 + 搜索校验 ==================== */
+  /* ==================== 滚动吸顶 / 返回顶部 / 搜索 ==================== */
   function li_initChrome() {
-    var li_topbar = document.getElementById('li_topbar');
+    var li_header = document.getElementById('li_bbHeader');
     var li_backtop = document.getElementById('li_backtop');
-    var li_form = document.getElementById('li_searchForm');
-    var li_input = document.getElementById('li_searchInput');
+    var li_form = document.getElementById('li_bbSearchForm');
+    var li_input = document.getElementById('li_bbSearchInput');
 
     function li_onScroll() {
       var li_y = window.pageYOffset || document.documentElement.scrollTop || 0;
-      if (li_topbar) li_topbar.classList.toggle('li_topbar--stuck', li_y > 10);
+      if (li_header) li_header.classList.toggle('li_bb_header--stuck', li_y > 0);
       if (li_backtop) li_backtop.classList.toggle('li_backtop--show', li_y > 360);
     }
 
@@ -379,9 +311,54 @@
     }
   }
 
-  li_initCanvas();
-  li_initCarousel();
-  li_initCategoryAndList();
-  li_initChrome();
-  console.log('首页加载完成：bilibili 模仿站 | 23001011029 李佳');
+  /* ==================== 事件绑定与初始化 ==================== */
+  function li_bindEvents() {
+    var li_channel = document.getElementById('li_bbChannel');
+    var li_tabs = document.getElementById('li_bbTabs');
+
+    if (li_channel) {
+      li_channel.addEventListener('click', function (li_e) {
+        var li_target = li_e.target.closest('[data-li-channel]');
+        if (!li_target) return;
+        li_selectCategory(parseInt(li_target.getAttribute('data-li-channel'), 10) || 0);
+      });
+    }
+
+    if (li_tabs) {
+      li_tabs.addEventListener('click', function (li_e) {
+        var li_target = li_e.target.closest('[data-li-tab]');
+        if (!li_target) return;
+        li_selectCategory(parseInt(li_target.getAttribute('data-li-tab'), 10) || 0);
+      });
+    }
+  }
+
+  function li_init() {
+    li_renderChannels();
+    li_renderTabs();
+    li_bindEvents();
+    li_loadVideos(0);
+    li_initBanner();
+    li_initChrome();
+
+    li_api('/api/li_category/list')
+      .then(function (li_data) {
+        li_categories = (li_data && li_data.list) || [];
+        li_channelNameToId = {};
+        li_categories.forEach(function (li_c) {
+          li_channelNameToId[li_c.li_name] = Number(li_c.li_id) || 0;
+        });
+        li_renderChannels();
+        li_renderTabs();
+        console.log('[li_index] 分区加载完成：', li_categories.length, '个');
+      })
+      .catch(function (li_err) {
+        console.error('[li_index] 分区加载失败：', li_err);
+        li_toast('分区加载失败，请检查后端服务');
+      });
+
+    console.log('首页加载完成：bilibili 模仿站 | 23001011029 李佳');
+  }
+
+  li_init();
 })();

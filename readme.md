@@ -21,7 +21,7 @@
 
 | 文件 | 页面 | 说明 |
 | --- | --- | --- |
-| `index.html` | 首页 | 轮播图、分区 Tab、推荐列表、canvas 粒子背景、页面导航 |
+| `index.html` | 首页 | bilibili 风格顶部导航、banner 轮播、频道栏、分区 Tab、4 列视频流、页脚站内导航 |
 | `list.html` | 列表页 | 分区筛选、排序、分页（URL 同步） |
 | `detail.html` | 详情页 | `?id=` 传参、点赞/收藏/投币、评论、相关推荐、AI 看点 |
 | `search.html` | 搜索页 | 关键词搜索、搜索历史、空态推荐 |
@@ -132,7 +132,7 @@
 | 6 | JS | 表单校验 | 登录、注册、评论、后台表单 submit |
 | 7 | JS | 分页组件 | 列表/搜索/评论/后台表格 |
 | 8 | JS | 点赞收藏交互 | 点击按钮，状态持久化 |
-| 9 | 动画 | canvas 粒子背景 | 首页加载 + requestAnimationFrame |
+| 9 | 动画 | banner 轮播切换 | 自动 5s、圆点点击、悬停暂停（opacity + transform） |
 | 10 | 动画 | 卡片 hover transition | hover，0.3s ease |
 | 11 | 动画 | 指示点呼吸 animation | 自动，1.5s infinite |
 | 12 | 动画 | 骨架屏 / 淡入 animation | 数据加载时 |

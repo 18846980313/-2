@@ -162,3 +162,15 @@ Task 5（公共样式 lijia.css 与资源）、Task 9（文档、清理、发布
 产出：`backend/li_interface.md` 追加「业务接口文档（2026-12-03 补全）」，覆盖 29 个实际注册接口。
 
 ---
+
+## 2026-12-07 14:30 | DeepSeek-V4.1-Flash
+
+```text
+按 https://www.bilibili.com/ 高保真重写首页 index.html 与 li_index.js，样式追加到 lijia.css
+```
+
+产出：`frontend/index.html` 重写为浅色版式（顶部导航、1100×155 轮播、频道栏、白色推荐容器 + 4 列视频流、页脚站内导航）；
+`frontend/js/li_index.js` 重写（banner 轮播、频道/分区 Tab、12 条视频流、搜索、吸顶与返回顶部）；
+`frontend/css/lijia.css` 末尾追加 `li_bb_` 前缀样式段。
+
+---
