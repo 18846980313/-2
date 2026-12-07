@@ -2395,7 +2395,7 @@ button:focus-visible {
 
 .li_bb_channel:hover,
 .li_bb_channel--active {
-  color: #FB7299;
+  color: #00AEEC;
 }
 
 /* ---------- 推荐视频流 ---------- */
@@ -2455,7 +2455,7 @@ button:focus-visible {
   bottom: -1px;
   width: 24px;
   height: 3px;
-  background: #FB7299;
+  background: #00AEEC;
   border-radius: 2px;
   transform: translateX(-50%);
 }
@@ -2692,8 +2692,8 @@ button:focus-visible {
 }
 
 .li_bb_page .li_backtop:hover {
-  color: #FB7299;
-  border-color: #FB7299;
+  color: #00AEEC;
+  border-color: #00AEEC;
 }
 
 /* ---------- 1100px 以下收紧频道栏 ---------- */
