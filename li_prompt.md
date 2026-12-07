@@ -174,3 +174,23 @@ Task 5（公共样式 lijia.css 与资源）、Task 9（文档、清理、发布
 `frontend/css/lijia.css` 末尾追加 `li_bb_` 前缀样式段。
 
 ---
+
+## 2026-12-07 15:20 | DeepSeek-V4.1-Flash
+
+```text
+根据官网截图继续精修首页：导航不放 logo、banner 左下角 bilibili 字标与左右箭头、动态/热门圆形入口 + 两行分区胶囊、左侧大卡 + 4 张小卡 + 竖排换一换
+```
+
+产出：`frontend/index.html` 重构导航与频道区；`frontend/js/li_index.js` 增加大卡渲染、换一换；`frontend/css/lijia.css` 追加 `li_bb_` 新版式段。
+
+---
+
+## 2026-12-07 16:05 | DeepSeek-V4.1-Flash
+
+```text
+详情页改成 bilibili 官网浅色风格：面包屑、播放器、标题数据、操作栏、UP 主卡片、简介、评论、右侧相关推荐
+```
+
+产出：`frontend/detail.html`、`frontend/js/li_detail.js` 重写为浅色版式；`frontend/css/lijia.css` 末尾追加 `li_dt_` 前缀样式段。
+
+---

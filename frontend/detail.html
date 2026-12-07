@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!--
-  姓名：李佳 | 学号：23001011029 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
-  说明：bilibili 模仿站 - 视频详情页（播放占位、互动、简介、AI 看点、评论、相关推荐）
+  姓名：李佳 | 学号：23001011029 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  说明：bilibili 模仿站 - 视频详情页（浅色版式：白色导航、800+280 双栏、播放占位、
+        互动、UP 主卡片、简介折叠、AI 看点、评论、相关推荐）
 -->
 <html lang="zh-CN">
 <head>
@@ -11,113 +12,136 @@
   <link rel="stylesheet" href="./css/lijia.css">
   <link rel="stylesheet" href="./fonts/iconfont.css">
 </head>
-<body>
-  <div class="li_page">
-    <header class="li_topbar" id="li_topbar">
-      <div class="li_topbar-inner">
-        <a class="li_brand" href="./index.html">
-          <i class="iconfont icon-bilibili" aria-hidden="true"></i>
-          bilibili <small>模仿站</small>
-        </a>
-        <form class="li_search" id="li_searchForm" action="./search.html" method="get">
-          <input type="text" id="li_searchInput" name="kw" placeholder="搜索视频、UP主" autocomplete="off" maxlength="40">
-          <button type="submit" class="li_search-btn" aria-label="搜索">
-            <i class="iconfont icon-sousuoxiao" aria-hidden="true"></i>
-          </button>
-        </form>
-        <nav class="li_topnav">
-          <a class="li_topnav-link" href="./index.html"><i class="iconfont icon-shouye" aria-hidden="true"></i> 首页</a>
-          <a class="li_topnav-link" href="./ranking.html"><i class="iconfont icon-daohangdizhi" aria-hidden="true"></i> 排行</a>
-          <a class="li_topnav-link" href="./profile.html"><i class="iconfont icon-wode" aria-hidden="true"></i> 个人中心</a>
-          <a class="li_topnav-link" href="./login.html">登录</a>
-          <a class="li_topnav-link" href="./about.html">关于</a>
-        </nav>
-      </div>
-    </header>
+<body class="li_bb_page li_dt_page">
+  <!-- 顶部导航（全站浅色导航，滚动吸顶） -->
+  <header class="li_bb_header" id="li_bbHeader">
+    <div class="li_bb_hd">
+      <a class="li_bb_logo" href="./index.html">
+        <i class="iconfont icon-bilibili" aria-hidden="true"></i>
+        <span>bilibili</span>
+      </a>
 
-    <main class="li_main">
-      <nav class="li_breadcrumb" id="li_breadcrumb">
-        <a href="./index.html">首页</a>
-        <a href="./list.html">视频列表</a>
-        <span id="li_breadcrumbTitle">视频详情</span>
+      <nav class="li_bb_hd-nav" aria-label="一级导航">
+        <a class="li_bb_hd-navlink" href="./index.html">首页</a>
+        <a class="li_bb_hd-navlink" href="./list.html">视频列表</a>
+        <a class="li_bb_hd-navlink" href="./ranking.html">排行</a>
+        <a class="li_bb_hd-navlink" href="./profile.html">个人中心</a>
       </nav>
 
-      <div class="li_watch">
-        <div>
-          <!-- 播放器占位 -->
-          <div class="li_player" id="li_player">
-            <img class="li_player-cover" id="li_playerCover" src="./images/covers/c1.jpg" alt="视频封面">
-            <div class="li_player-mask">
-              <button class="li_player-btn" id="li_playerBtn" type="button" aria-label="播放"></button>
-            </div>
-          </div>
+      <form class="li_bb_hd-search" id="li_searchForm" action="./search.html" method="get" role="search">
+        <input class="li_bb_hd-search-input" id="li_searchInput" name="kw" type="text"
+          placeholder="搜索视频、UP主" maxlength="40" autocomplete="off" aria-label="搜索视频">
+        <button class="li_bb_hd-search-btn" type="submit" aria-label="搜索">
+          <i class="iconfont icon-sousuoxiao" aria-hidden="true"></i>
+        </button>
+      </form>
 
-          <h1 class="li_detail-title" id="li_detailTitle">视频加载中…</h1>
-          <div class="li_detail-stats" id="li_detailStats"></div>
+      <div class="li_bb_hd-tools">
+        <a class="li_bb_hd-tool" href="./login.html"><i class="iconfont icon-wode" aria-hidden="true"></i><span>登录</span></a>
+        <a class="li_bb_hd-tool" href="./about.html"><i class="iconfont icon-gengduo" aria-hidden="true"></i><span>关于</span></a>
+      </div>
+    </div>
+  </header>
 
-          <div class="li_action-bar">
-            <button class="li_action-btn" id="li_likeBtn" type="button">
-              <i class="iconfont icon-dianzan_kuai" aria-hidden="true"></i> 点赞 <span id="li_likeCount">0</span>
-            </button>
-            <button class="li_action-btn" id="li_favBtn" type="button">
-              <i class="iconfont icon-shoucang" aria-hidden="true"></i> 收藏
-            </button>
-            <button class="li_action-btn" id="li_coinBtn" type="button">
-              <i class="iconfont icon-tianjia" aria-hidden="true"></i> 投币
-            </button>
-            <button class="li_action-btn" id="li_followBtn" type="button">
-              <i class="iconfont icon-guanzhu" aria-hidden="true"></i> 关注
-            </button>
-          </div>
+  <main class="li_dt_main">
+    <!-- 面包屑 -->
+    <nav class="li_dt_crumb" id="li_breadcrumb">
+      <a href="./index.html">首页</a>
+      <span class="li_dt_crumb-sep" aria-hidden="true">&gt;</span>
+      <a href="./list.html">视频列表</a>
+      <span class="li_dt_crumb-sep" aria-hidden="true">&gt;</span>
+      <span class="li_dt_crumb-current" id="li_breadcrumbTitle">视频详情</span>
+    </nav>
 
-          <!-- 简介与标签 -->
-          <div class="li_detail-panel">
-            <h3>视频简介</h3>
-            <p id="li_desc">加载中…</p>
-            <p id="li_tags"></p>
-          </div>
-
-          <!-- AI 看点 -->
-          <div class="li_ai-card">
-            <h3>
-              <i class="iconfont icon-gengduo" aria-hidden="true"></i> AI 看点
-              <span class="li_badge" id="li_aiSource" hidden></span>
-            </h3>
-            <p id="li_aiText" style="white-space:pre-wrap;">点击下方按钮，让 AI 帮你快速提炼这条视频的看点。</p>
-            <div class="li_flex" style="margin-top:12px;">
-              <button class="li_btn li_btn--sm" id="li_aiBtn" type="button">生成 AI 看点</button>
-            </div>
-          </div>
-
-          <!-- 评论 -->
-          <section class="li_section" style="margin-top:24px;">
-            <div class="li_section-head">
-              <h2>评论 <span class="li_page-info" id="li_commentCount"></span></h2>
-            </div>
-            <form class="li_comment-form" id="li_commentForm">
-              <textarea id="li_commentInput" maxlength="200" placeholder="发一条友善的评论吧～"></textarea>
-              <button class="li_btn" id="li_commentSubmit" type="submit">发布</button>
-            </form>
-            <p class="li_form-error" id="li_commentError" hidden></p>
-            <div class="li_comment-list" id="li_commentList"></div>
-            <div class="li_pagination" id="li_commentPagination"></div>
-          </section>
+    <div class="li_dt_watch">
+      <!-- 左栏主内容 -->
+      <div class="li_dt_left">
+        <!-- 播放器占位 -->
+        <div class="li_dt_player" id="li_player">
+          <img id="li_playerCover" src="./images/covers/c1.jpg" alt="视频封面">
+          <button class="li_dt_play" id="li_playerBtn" type="button" aria-label="播放">
+            <span class="li_dt_play-tri" aria-hidden="true"></span>
+            <span class="li_dt_play-tip">播放</span>
+          </button>
         </div>
 
-        <aside>
-          <div class="li_section-head">
-            <h2>相关推荐</h2>
-          </div>
-          <div class="li_side-list" id="li_relatedList"></div>
-        </aside>
-      </div>
-    </main>
+        <h1 class="li_dt_title" id="li_detailTitle">视频加载中…</h1>
+        <div class="li_dt_meta" id="li_detailStats"></div>
 
-    <footer class="li_site-footer">
+        <!-- 操作栏 -->
+        <div class="li_dt_acts">
+          <button class="li_dt_act" id="li_likeBtn" type="button" aria-pressed="false">
+            <i class="iconfont icon-dianzan_kuai" aria-hidden="true"></i>
+            <span id="li_likeLabel">点赞 0</span>
+          </button>
+          <button class="li_dt_act" id="li_coinBtn" type="button" aria-pressed="false">
+            <i class="iconfont icon-tianjia" aria-hidden="true"></i>
+            <span id="li_coinLabel">投币</span>
+          </button>
+          <button class="li_dt_act" id="li_favBtn" type="button" aria-pressed="false">
+            <i class="iconfont icon-shoucang" aria-hidden="true"></i>
+            <span id="li_favLabel">收藏</span>
+          </button>
+          <button class="li_dt_act" id="li_shareBtn" type="button">
+            <i class="iconfont icon-weixin" aria-hidden="true"></i>
+            <span>分享</span>
+          </button>
+        </div>
+
+        <!-- UP 主卡片 -->
+        <div class="li_dt_up">
+          <img class="li_dt_up-avatar" id="li_upAvatar" src="./images/avatars/a1.jpg" alt="UP 主头像">
+          <div class="li_dt_up-info">
+            <a class="li_dt_up-name" id="li_upName" href="./list.html">UP 主</a>
+            <p class="li_dt_up-fans">粉丝 · 12.3 万</p>
+          </div>
+          <button class="li_dt_follow" id="li_followBtn" type="button" aria-pressed="false">+ 关注</button>
+        </div>
+
+        <!-- 简介（折叠三行） -->
+        <div class="li_dt_desc">
+          <p class="li_dt_desc-text" id="li_desc">加载中…</p>
+          <button class="li_dt_more-btn" id="li_descToggle" type="button" hidden>展开更多</button>
+          <div class="li_dt_tags" id="li_tags"></div>
+        </div>
+
+        <!-- AI 看点（浅色卡片，功能不变） -->
+        <div class="li_dt_ai" id="li_aiCard">
+          <h3 class="li_dt_ai-head">
+            <i class="iconfont icon-gengduo" aria-hidden="true"></i> AI 看点
+            <span class="li_dt_badge" id="li_aiSource" hidden></span>
+          </h3>
+          <p class="li_dt_ai-text" id="li_aiText">点击下方按钮，让 AI 帮你快速提炼这条视频的看点。</p>
+          <button class="li_dt_btn li_dt_btn--pink" id="li_aiBtn" type="button">生成 AI 看点</button>
+        </div>
+
+        <!-- 评论区 -->
+        <section class="li_dt_cmt">
+          <h2 class="li_dt_cmt-head">评论 <span class="li_dt_cmt-count" id="li_commentCount">0</span></h2>
+          <form class="li_dt_cform" id="li_commentForm">
+            <textarea class="li_dt_cinput" id="li_commentInput" maxlength="200" rows="1" placeholder="发一条友善的评论吧～"></textarea>
+            <button class="li_dt_btn" id="li_commentSubmit" type="submit">发布</button>
+          </form>
+          <p class="li_dt_cerr" id="li_commentError" hidden></p>
+          <div class="li_dt_clist" id="li_commentList"></div>
+          <div class="li_pagination" id="li_commentPagination"></div>
+        </section>
+      </div>
+
+      <!-- 右栏：相关推荐 -->
+      <aside class="li_dt_side">
+        <h3 class="li_dt_side-title">相关推荐</h3>
+        <div class="li_dt_rellist" id="li_relatedList"></div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="li_dt_footer">
+    <div class="li_dt_footer-inner">
       <p>23001011029 李佳 · bilibili 模仿站 · 课程练习</p>
       <p>项目名称：bilibili 的模仿与制作 · 类别：模仿</p>
-    </footer>
-  </div>
+    </div>
+  </footer>
 
   <button class="li_backtop" id="li_backtop" type="button" aria-label="返回顶部">↑</button>
   <div class="li_toast" id="li_toast" role="status"></div>

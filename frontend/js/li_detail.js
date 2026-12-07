@@ -1,6 +1,7 @@
 /**
- * 姓名：李佳 | 学号：23001011029 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
- * 说明：视频详情页脚本（详情渲染、点赞/收藏/投币/关注、AI 看点、评论、相关推荐、观看历史）
+ * 姓名：李佳 | 学号：23001011029 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：视频详情页脚本（浅色版式：详情渲染、播放占位、点赞/收藏/投币/关注、简介折叠、
+ *       AI 看点、评论、相关推荐、观看历史）
  */
 (function () {
   'use strict';
@@ -11,6 +12,7 @@
   var li_commentPage = 1;
   var li_commentSize = 5;
   var li_commentTotal = 0;
+  var li_descFull = '';
 
   if (!li_videoId) {
     console.error('详情页缺少合法的 id 参数，已跳转到列表页');
@@ -121,35 +123,70 @@
     console.log('[li_history] 已记录观看历史：', li_item.li_id, '共', li_history.slice(0, 20).length, '条');
   }
 
+  /** UP 主头像加载失败时替换为圆形首字 */
+  function li_bindAvatarFallback(li_imgEl, li_name) {
+    li_imgEl.onerror = function () {
+      li_imgEl.onerror = null;
+      var li_txt = document.createElement('span');
+      li_txt.className = 'li_dt_up-avatar li_dt_up-avatar--txt';
+      li_txt.textContent = String(li_name || 'U').charAt(0);
+      li_imgEl.parentNode.insertBefore(li_txt, li_imgEl);
+      li_imgEl.style.display = 'none';
+    };
+  }
+
   /** 渲染详情主体 */
   function li_renderVideo(li_video) {
     li_baseLikes = Number(li_video.li_likes) || 0;
+    var li_authorName = li_video.li_author_name || '未知UP主';
 
     document.title = li_video.li_title + ' | bilibili 模仿站 · 23001011029 李佳';
     document.getElementById('li_playerCover').src = li_img(li_video.li_cover);
     document.getElementById('li_playerCover').alt = li_video.li_title;
     document.getElementById('li_detailTitle').textContent = li_video.li_title;
 
-    document.getElementById('li_detailStats').innerHTML =
-      '<span><i class="iconfont icon-dianzan_kuai" aria-hidden="true"></i>' + li_count(li_video.li_views) + ' 播放</span>' +
+    var li_stats = '<span><i class="iconfont icon-dianzan_kuai" aria-hidden="true"></i>' + li_count(li_video.li_views) + ' 播放</span>' +
       '<span>弹幕 ' + li_count(li_video.li_danmaku) + '</span>' +
-      '<span><i class="iconfont icon-wode" aria-hidden="true"></i>' + li_esc(li_video.li_author_name || '未知UP主') + '</span>' +
       '<span>' + li_esc(li_video.li_created_at || '') + '</span>';
+    if (li_video.li_category_name) {
+      li_stats += '<span class="li_dt_tag">' + li_esc(li_video.li_category_name) + '</span>';
+    }
+    document.getElementById('li_detailStats').innerHTML = li_stats;
 
-    document.getElementById('li_desc').textContent = li_video.li_desc || 'UP主很懒，还没有填写简介。';
+    li_descFull = li_video.li_desc || 'UP主很懒，还没有填写简介。';
+    var li_descEl = document.getElementById('li_desc');
+    li_descEl.textContent = li_descFull;
+    li_descEl.classList.remove('li_dt_desc-text--open');
+
+    var li_descToggle = document.getElementById('li_descToggle');
+    li_descToggle.textContent = '展开更多';
+    li_descToggle.hidden = li_descFull.length <= 80;
+    li_descToggle.onclick = function () {
+      var li_open = li_descEl.classList.toggle('li_dt_desc-text--open');
+      li_descToggle.textContent = li_open ? '收起' : '展开更多';
+    };
 
     var li_tags = String(li_video.li_tags || '').split(',').filter(function (li_tag) {
       return li_tag.trim();
     });
-    var li_tagHtml = '<span style="color:#9aa0ae;">标签：</span>';
+    var li_tagHtml = '';
     if (!li_tags.length) {
-      li_tagHtml += '<span style="color:#6f7583;">暂无标签</span>';
+      li_tagHtml = '<span class="li_dt_tag">暂无标签</span>';
     } else {
       li_tags.forEach(function (li_tag) {
-        li_tagHtml += '<span class="li_tag">' + li_esc(li_tag.trim()) + '</span>';
+        li_tagHtml += '<span class="li_dt_tag">' + li_esc(li_tag.trim()) + '</span>';
       });
     }
     document.getElementById('li_tags').innerHTML = li_tagHtml;
+
+    var li_upAvatar = document.getElementById('li_upAvatar');
+    li_bindAvatarFallback(li_upAvatar, li_authorName);
+    li_upAvatar.src = li_img(li_video.li_author_avatar || 'images/avatars/a1.jpg');
+    li_upAvatar.alt = li_authorName + ' 的头像';
+
+    var li_upName = document.getElementById('li_upName');
+    li_upName.textContent = li_authorName;
+    li_upName.title = li_authorName;
 
     var li_crumb = document.getElementById('li_breadcrumbTitle');
     li_crumb.textContent = li_video.li_title;
@@ -168,7 +205,8 @@
     var li_likeOn = li_getFlag('li_like_' + li_videoId);
     var li_favOn = li_getFlag('li_fav_' + li_videoId);
     var li_coinOn = li_getFlag('li_coin_' + li_videoId);
-    var li_followKey = 'li_follow_' + (li_video.li_author_id || li_video.li_author.li_id);
+    var li_shareOn = li_getFlag('li_share_' + li_videoId);
+    var li_followKey = 'li_follow_' + li_video.li_author_id;
     var li_followOn = li_getFlag(li_followKey);
 
     var li_likeBtn = document.getElementById('li_likeBtn');
@@ -176,22 +214,24 @@
     var li_coinBtn = document.getElementById('li_coinBtn');
     var li_followBtn = document.getElementById('li_followBtn');
 
-    li_likeBtn.classList.toggle('li_action-btn--on', li_likeOn);
-    li_favBtn.classList.toggle('li_action-btn--on', li_favOn);
-    li_coinBtn.classList.toggle('li_action-btn--on', li_coinOn);
-    li_followBtn.classList.toggle('li_action-btn--on', li_followOn);
+    li_likeBtn.classList.toggle('li_dt_act--on-b', li_likeOn);
+    li_coinBtn.classList.toggle('li_dt_act--on-b', li_coinOn);
+    li_favBtn.classList.toggle('li_dt_act--on-p', li_favOn);
+    document.getElementById('li_shareBtn').classList.toggle('li_dt_act--on-b', li_shareOn);
     li_likeBtn.setAttribute('aria-pressed', li_likeOn ? 'true' : 'false');
     li_favBtn.setAttribute('aria-pressed', li_favOn ? 'true' : 'false');
     li_coinBtn.setAttribute('aria-pressed', li_coinOn ? 'true' : 'false');
     li_followBtn.setAttribute('aria-pressed', li_followOn ? 'true' : 'false');
 
-    document.getElementById('li_likeCount').textContent = li_count(li_baseLikes + (li_likeOn ? 1 : 0));
-    li_favBtn.innerHTML = '<i class="iconfont icon-shoucang" aria-hidden="true"></i> ' + (li_favOn ? '已收藏' : '收藏');
-    li_coinBtn.innerHTML = '<i class="iconfont icon-tianjia" aria-hidden="true"></i> ' + (li_coinOn ? '已投币' : '投币');
-    li_followBtn.innerHTML = '<i class="iconfont icon-guanzhu" aria-hidden="true"></i> ' + (li_followOn ? '已关注' : '关注');
+    document.getElementById('li_likeLabel').textContent = '点赞 ' + li_count(li_baseLikes + (li_likeOn ? 1 : 0));
+    document.getElementById('li_coinLabel').textContent = li_coinOn ? '已投币' : '投币';
+    document.getElementById('li_favLabel').textContent = li_favOn ? '已收藏' : '收藏';
+
+    li_followBtn.textContent = li_followOn ? '已关注' : '+ 关注';
+    li_followBtn.classList.toggle('li_dt_follow--on', li_followOn);
   }
 
-  /** 互动按钮事件（localStorage 持久化） */
+  /** 互动按钮事件（localStorage 持久化，与个人中心联动） */
   function li_bindActions(li_video) {
     document.getElementById('li_likeBtn').addEventListener('click', function () {
       var li_key = 'li_like_' + li_videoId;
@@ -215,42 +255,46 @@
     });
 
     document.getElementById('li_followBtn').addEventListener('click', function () {
-      var li_key = 'li_follow_' + (li_video.li_author_id || li_video.li_author.li_id);
+      var li_key = 'li_follow_' + li_video.li_author_id;
       li_setFlag(li_key, !li_getFlag(li_key));
       li_refreshActions(li_video);
       li_toast(li_getFlag(li_key) ? '已关注该 UP 主' : '已取消关注');
     });
 
+    document.getElementById('li_shareBtn').addEventListener('click', function () {
+      var li_key = 'li_share_' + li_videoId;
+      li_setFlag(li_key, !li_getFlag(li_key));
+      li_refreshActions(li_video);
+      li_toast(li_getFlag(li_key) ? '分享链接已复制（演示）' : '已取消分享');
+    });
+
     document.getElementById('li_playerBtn').addEventListener('click', function () {
-      li_toast('演示站点：暂未接入真实视频源');
+      li_toast('演示项目，暂不播放视频');
     });
   }
 
-  /** 相关推荐 */
+  /** 相关推荐（168×94 缩略图 + 两行标题 + UP 名/播放量） */
   function li_renderRelated(li_list) {
     var li_box = document.getElementById('li_relatedList');
     if (!li_list || !li_list.length) {
-      li_box.innerHTML = '<div class="li_empty"><p>暂无相关推荐</p></div>';
+      li_box.innerHTML = '<p class="li_dt_cempty">暂无相关推荐</p>';
       return;
     }
     li_box.innerHTML = li_list.map(function (li_v) {
-      return '<a class="li_side-item" href="./detail.html?id=' + encodeURIComponent(li_v.li_id) + '">' +
-        '<img src="' + li_img(li_v.li_cover) + '" alt="' + li_esc(li_v.li_title) + '" loading="lazy">' +
-        '<div>' +
-        '<h4>' + li_esc(li_v.li_title) + '</h4>' +
-        '<p>' + li_count(li_v.li_views) + ' 播放 · ' + li_esc(li_v.li_author_name || '未知UP主') + '</p>' +
-        '</div>' +
+      return '<a class="li_dt_rel" href="./detail.html?id=' + encodeURIComponent(li_v.li_id) + '" title="' + li_esc(li_v.li_title) + '">' +
+        '<span class="li_dt_rel-thumb"><img src="' + li_img(li_v.li_cover) + '" alt="' + li_esc(li_v.li_title) + '" loading="lazy"></span>' +
+        '<span class="li_dt_rel-body">' +
+        '<span class="li_dt_rel-title">' + li_esc(li_v.li_title) + '</span>' +
+        '<span class="li_dt_rel-meta">' + li_esc(li_v.li_author_name || '未知UP主') + ' · ' + li_count(li_v.li_views) + ' 播放</span>' +
+        '</span>' +
         '</a>';
     }).join('');
   }
 
-  /** 评论骨架 / 空态 */
+  /** 评论空态 */
   function li_renderCommentEmpty() {
     document.getElementById('li_commentList').innerHTML =
-      '<div class="li_empty" style="padding:40px 20px;">' +
-      '<i class="iconfont icon-gengduo" aria-hidden="true"></i>' +
-      '<p>还没有评论，来抢沙发吧～</p>' +
-      '</div>';
+      '<div class="li_dt_cempty">还没有评论，来抢沙发吧～</div>';
   }
 
   /** 渲染评论分页 */
@@ -277,13 +321,13 @@
   function li_loadComments(li_page) {
     li_commentPage = li_page || 1;
     var li_box = document.getElementById('li_commentList');
-    li_box.innerHTML = '<p class="li_page-info" style="padding:12px 0;">评论加载中…</p>';
+    li_box.innerHTML = '<div class="li_dt_cempty">评论加载中…</div>';
 
     li_api('/api/li_comment/list?video_id=' + li_videoId + '&page=' + li_commentPage + '&size=' + li_commentSize)
       .then(function (li_data) {
         var li_list = li_data.list || [];
         li_commentTotal = Number(li_data.total) || 0;
-        document.getElementById('li_commentCount').textContent = '共 ' + li_commentTotal + ' 条';
+        document.getElementById('li_commentCount').textContent = String(li_commentTotal);
 
         if (!li_list.length) {
           li_renderCommentEmpty();
@@ -292,12 +336,15 @@
         }
 
         li_box.innerHTML = li_list.map(function (li_c) {
-          return '<div class="li_comment-item">' +
-            '<img class="li_avatar" src="' + li_img(li_c.li_avatar || 'images/avatars/a1.jpg') + '" alt="用户头像" style="width:40px;height:40px;">' +
-            '<div class="li_comment-body">' +
-            '<div class="li_comment-name">' + li_esc(li_c.li_nickname || '匿名用户') + '</div>' +
-            '<div class="li_comment-text">' + li_esc(li_c.li_content) + '</div>' +
-            '<div class="li_comment-time">' + li_esc(li_c.li_created_at || '') + '</div>' +
+          return '<div class="li_dt_citem">' +
+            '<img class="li_dt_cavatar" src="' + li_img(li_c.li_avatar || 'images/avatars/a1.jpg') + '" alt="用户头像" loading="lazy">' +
+            '<div class="li_dt_cbody">' +
+            '<div class="li_dt_cname">' + li_esc(li_c.li_nickname || '匿名用户') + '</div>' +
+            '<div class="li_dt_ctext">' + li_esc(li_c.li_content) + '</div>' +
+            '<div class="li_dt_cmeta">' +
+            '<span>' + li_esc(li_c.li_created_at || '') + '</span>' +
+            '<span class="li_dt_clike"><i class="iconfont icon-dianzan_kuai" aria-hidden="true"></i>0</span>' +
+            '</div>' +
             '</div>' +
             '</div>';
         }).join('');
@@ -403,7 +450,7 @@
     li_btn.addEventListener('click', function () {
       li_btn.disabled = true;
       li_btn.textContent = '生成中…';
-      li_text.innerHTML = '<span class="li_loading"></span> 正在请求 AI 看点…';
+      li_text.textContent = '正在请求 AI 看点…';
       li_source.hidden = true;
 
       fetch('/api/li_llm/summary', {
@@ -436,16 +483,16 @@
     });
   }
 
-  /** 滚动监听 + 搜索校验 */
+  /** 吸顶导航 + 返回顶部 + 搜索校验 */
   function li_initChrome() {
-    var li_topbar = document.getElementById('li_topbar');
+    var li_header = document.getElementById('li_bbHeader');
     var li_backtop = document.getElementById('li_backtop');
     var li_form = document.getElementById('li_searchForm');
     var li_input = document.getElementById('li_searchInput');
 
     function li_onScroll() {
       var li_y = window.pageYOffset || document.documentElement.scrollTop || 0;
-      if (li_topbar) li_topbar.classList.toggle('li_topbar--stuck', li_y > 10);
+      if (li_header) li_header.classList.toggle('li_bb_header--stuck', li_y > 10);
       if (li_backtop) li_backtop.classList.toggle('li_backtop--show', li_y > 360);
     }
     window.addEventListener('scroll', li_onScroll, { passive: true });
