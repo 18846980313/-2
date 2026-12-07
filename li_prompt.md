@@ -152,3 +152,13 @@ Task 5（公共样式 lijia.css 与资源）、Task 9（文档、清理、发布
 
 
 ---
+
+# 2026-12-07 10:30 | DeepSeek-V4.1-Flash
+
+```text
+补全 backend/li_interface.md 中全部业务与后台接口的请求参数、响应示例与鉴权说明
+```
+
+产出：`backend/li_interface.md` 追加「业务接口文档（2026-12-03 补全）」，覆盖 29 个实际注册接口。
+
+---
