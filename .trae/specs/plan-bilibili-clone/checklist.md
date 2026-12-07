@@ -53,7 +53,7 @@
 - [x] 无密钥或调用失败时自动降级为本地摘要；详情页与 `llm.html` 均可演示
 
 ## 发布与文档
-- [ ] 远程仓库已配置 `origin = https://github.com/18846980313/-2.git`，但推送需本机 GitHub 凭据（待用户完成 `git push -u origin master`）
+- [x] 远程仓库 `origin = https://github.com/18846980313/-2.git` 已推送，`master` 跟踪 `origin/master`，远端 HEAD 与本地一致（6 次提交）
 - [x] 本地提交 5 次，按功能拆分，commit message 使用 feat/chore 规范
 - [x] `li_prompt.md` 12 条，含时间、提示词全文、模型名称，与代码对应
 - [ ] 项目报告含发布链接、参考截图、提示词截图、各页运行截图（待线下撰写）
