@@ -7,6 +7,8 @@
 
 - 发布仓库：<https://github.com/18846980313/-2.git>
 - 本地访问：<http://localhost:1029>
+- 演示账号：`admin` / `123456`（后台管理需该账号）
+- 项目报告：`23001011029-李佳-项目报告.docx`（21 页，含 12 张运行截图）
 
 ## 技术栈
 
@@ -42,7 +44,7 @@
 ├── li_prompt.md                # AI 提示词记录（≥10 条）
 ├── readme.md                   # 本文件
 ├── li_run_backend.bat          # 双击启动后端
-├── 23001011029-李佳.sql        # 数据库导出（可重建）
+├── li_bilibili.sql             # 数据库导出（可重建）
 ├── frontend/                   # 前端（由后端 express.static 托管）
 │   ├── *.html                  # 各页面
 │   ├── css/lijia.css           # 唯一公共样式（设计令牌 + 全部组件）
@@ -79,7 +81,7 @@
    LLM_MODEL=...      # 可选
    ```
 
-2. 按 `backend/li_database.md` 依次执行 SQL（或导入 `23001011029-李佳.sql`），重建表与测试数据。
+2. 按 `backend/li_database.md` 依次执行 SQL（或导入 `li_bilibili.sql`），重建表与测试数据。
 
 3. 安装依赖并启动（任选其一）：
 

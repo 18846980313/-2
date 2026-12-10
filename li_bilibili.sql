@@ -1,6 +1,6 @@
 -- 姓名：李佳 | 学号：23001011029 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
 -- 说明：哔哩哔哩模仿站数据库导出脚本（仅含结构与测试数据，不含数据库连接凭据）
--- 使用方式：mysql -u 用户名 -p < 23001011029-李佳.sql
+-- 使用方式：mysql -u 用户名 -p < li_bilibili.sql
 
 CREATE DATABASE IF NOT EXISTS li_bilibili DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 USE li_bilibili;

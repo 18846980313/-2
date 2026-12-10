@@ -1729,6 +1729,15 @@ button:focus-visible {
   animation: li_fadeUp 0.5s ease both;
 }
 
+/* 截图/无动画环境下兜底：动画被禁用时元素保持可见 */
+@media (prefers-reduced-motion: reduce) {
+  .li_fade-in {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .li_toast {
   position: fixed;
   top: calc(var(--li-topbar-h) + 16px);
@@ -4074,5 +4083,251 @@ span.li_dt_up-avatar--txt {
 @media (max-width: 900px) {
   .li_dt_watch {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ===== 全站浅色主题：与 bilibili 官网配色统一 ===== */
+:root {
+  --li-bg: #f1f2f3;
+  --li-bg-deep: #e9eaec;
+  --li-panel: #ffffff;
+  --li-panel-2: #f6f7f8;
+  --li-panel-3: #eef0f2;
+  --li-border: rgba(0, 0, 0, 0.06);
+  --li-border-strong: rgba(0, 0, 0, 0.12);
+  --li-text: #18191c;
+  --li-text-2: #41464e;
+  --li-text-3: #61666d;
+  --li-text-4: #9499a0;
+  --li-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+}
+
+body {
+  color: var(--li-text);
+  background: var(--li-bg);
+}
+
+.li_topbar {
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid #e3e5e7;
+  backdrop-filter: blur(12px);
+}
+
+.li_topbar--stuck {
+  background: #ffffff;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.li_topnav-link:hover {
+  color: #00aeec;
+  background: #f1f2f3;
+}
+
+.li_topnav-link--active,
+.li_topnav-link.is-active {
+  color: #00aeec;
+  background: rgba(0, 174, 236, 0.1);
+}
+
+.li_footer {
+  background: #ffffff;
+  border-top: 1px solid #e3e5e7;
+}
+
+/* 浅色主题：表单与卡片（登录/注册/个人中心/数据库） */
+.li_auth-card {
+  background: #ffffff;
+  border: 1px solid #e3e5e7;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
+}
+
+.li_form-label {
+  color: #61666d;
+}
+
+.li_form-input {
+  color: #18191c;
+  background: #f6f7f8;
+  border: 1px solid #dcdfe6;
+}
+
+.li_form-input::placeholder {
+  color: #9499a0;
+}
+
+.li_form-input:focus {
+  border-color: #00aeec;
+  box-shadow: 0 0 0 3px rgba(0, 174, 236, 0.12);
+}
+
+.li_form-error {
+  color: #f56c6c;
+}
+
+.li_form-tip {
+  color: #9499a0;
+}
+
+.li_section-title {
+  color: #18191c;
+}
+
+.li_title {
+  color: #18191c;
+}
+
+.li_nav-item {
+  background: #ffffff;
+  border: 1px solid #e3e5e7;
+}
+
+.li_nav-item:hover {
+  border-color: #00aeec;
+}
+
+.li_section-head h2 {
+  color: #18191c;
+}
+
+.li_sort-group .li_tab--active {
+  color: #00aeec;
+  background: rgba(0, 174, 236, 0.1);
+}
+
+.li_card {
+  background: #ffffff;
+  border: 1px solid #e3e5e7;
+}
+
+.li_title {
+  background: none;
+  -webkit-text-fill-color: #18191c;
+  color: #18191c;
+}
+
+.li_page .li_footer,
+.li_footer {
+  background: #ffffff;
+}
+
+.li_footer-copy,
+.li_footer a,
+.li_footer span,
+.li_footer p {
+  color: #9499a0;
+}
+
+.li_footer a:hover {
+  color: #00aeec;
+}
+
+.li_site-footer {
+  background: #ffffff;
+  border-top: 1px solid #e3e5e7;
+  color: #9499a0;
+}
+
+.li_site-footer a,
+.li_site-footer p {
+  color: #9499a0;
+}
+
+.li_site-footer a:hover {
+  color: #00aeec;
+}
+
+.li_input {
+  color: #18191c;
+  background: #f6f7f8;
+  border: 1px solid #dcdfe6;
+}
+
+.li_input::placeholder {
+  color: #9499a0;
+}
+
+.li_input:focus {
+  border-color: #00aeec;
+  box-shadow: 0 0 0 3px rgba(0, 174, 236, 0.12);
+}
+
+.li_label {
+  color: #61666d;
+}
+
+.li_admin-side {
+  background: #ffffff;
+  border-right: 1px solid #e3e5e7;
+}
+
+.li_admin-nav-item:hover {
+  color: #00aeec;
+  background: #f1f2f3;
+}
+
+.li_admin-nav-item--active,
+.li_admin-nav-item.is-active {
+  color: #00aeec;
+  background: rgba(0, 174, 236, 0.1);
+}
+
+.li_admin-topbar h1 {
+  color: #18191c;
+}
+
+.li_stat-card strong {
+  color: #18191c;
+}
+
+.li_card h2,
+.li_card h3 {
+  color: #18191c;
+}
+
+/* 浅色主题：关于页信息卡 */
+.li_info-card {
+  background: linear-gradient(135deg, #e8f7fd 0%, #ffffff 60%);
+  border: 1px solid #dceef7;
+}
+
+.li_info-card p,
+.li_info-card li,
+.li_info-card code {
+  color: #41464e;
+}
+
+.li_info-card .li_form-tip {
+  color: #9499a0;
+}
+
+.li_author strong {
+  color: #00aeec;
+}
+
+/* 首页导航窄屏适配：1024 宽度下不重叠 */
+@media (max-width: 1280px) {
+  .li_bb_hd {
+    gap: 10px;
+    padding: 0 12px;
+  }
+
+  .li_bb_hd-nav {
+    gap: 10px;
+  }
+
+  .li_bb_hd-navlink {
+    font-size: 13px;
+  }
+
+  .li_bb_hd-search {
+    min-width: 200px;
+  }
+
+  .li_bb_hd-tools {
+    gap: 10px;
+  }
+
+  .li_bb_hd-tool span {
+    display: none;
   }
 }
