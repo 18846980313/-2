@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <!--
-  姓名：李佳 | 学号：23001011029 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
-  说明：bilibili 模仿站 - 首页（对齐 bilibili.com：白色整行顶部导航、1100×155 banner、
-        白色频道容器（圆形入口 + 两行胶囊 chip + 竖排小链接）、大卡 + 4 小卡视频流、页脚）
+  姓名：李佳 | 学号：23001011029 | 时间：2026-12-13 | 大模型：DeepSeek-V4.1-Flash
+  说明：bilibili 模仿站 - 首页（按官网 1440 视口实测值 1:1 还原）
+        满宽 banner 155 + 叠层导航 64、白色频道栏 110（圆形入口 46 + 胶囊 74×28 + 右侧两行小链接）、
+        内容区左右 60、5 列 248px 栅格 20 间距、轮播 516×449 跨 2×2、封面 248×140、标题 15/22
 -->
 <html lang="zh-CN">
 <head>
@@ -12,137 +13,178 @@
   <link rel="stylesheet" href="./css/lijia.css">
   <link rel="stylesheet" href="./fonts/iconfont.css">
 </head>
-<body class="li_bb_page">
-  <!-- 顶部导航（吸顶，白色整行 56px，导航里不放 logo） -->
-  <header class="li_bb_header" id="li_bbHeader">
-    <div class="li_bb_hd">
-      <nav class="li_bb_hd-nav" aria-label="一级导航">
-        <a class="li_bb_hd-navlink li_bb_hd-navlink--active" href="./index.html">首页</a>
-        <a class="li_bb_hd-navlink" href="./list.html">番剧</a>
-        <a class="li_bb_hd-navlink" href="./list.html">直播</a>
-        <a class="li_bb_hd-navlink" href="./list.html">游戏中心</a>
-        <a class="li_bb_hd-navlink" href="./about.html">会员购</a>
-        <a class="li_bb_hd-navlink" href="./list.html">漫画</a>
-        <a class="li_bb_hd-navlink" href="./ranking.html">赛事</a>
-        <a class="li_bb_hd-navlink" href="./about.html">下载客户端</a>
+<body class="li_hp_page">
+  <!-- 顶部导航（固定，叠在 banner 上；滚动后变白底） -->
+  <header class="li_hp_hd" id="li_hpHeader">
+    <div class="li_hp_hd-inner">
+      <a class="li_hp_logo" href="./index.html" aria-label="bilibili 首页">
+        <i class="iconfont icon-bilibili" aria-hidden="true"></i>
+      </a>
+
+      <nav class="li_hp_nav" aria-label="一级导航">
+        <a href="./index.html">首页</a>
+        <a href="./list.html">番剧</a>
+        <a href="./list.html">直播</a>
+        <a href="./list.html">游戏中心</a>
+        <a href="./about.html">会员购</a>
+        <a href="./list.html">漫画</a>
+        <a href="./ranking.html">赛事</a>
+        <a href="./about.html">下载客户端<i class="iconfont icon-fanhui li_hp_nav-arrow" aria-hidden="true" style="transform: rotate(-90deg);"></i></a>
       </nav>
 
-      <form class="li_bb_hd-search" id="li_bbSearchForm" action="./search.html" method="get" role="search">
-        <input class="li_bb_hd-search-input" id="li_bbSearchInput" name="kw" type="text"
-          placeholder="搜索视频、UP主" maxlength="40" autocomplete="off" aria-label="搜索视频">
-        <button class="li_bb_hd-search-btn" type="submit" aria-label="搜索">
+      <form class="li_hp_search" id="li_hpSearchForm" action="./search.html" method="get" role="search">
+        <input id="li_hpSearchInput" name="kw" type="text" placeholder="搜索视频、UP主" maxlength="40"
+          autocomplete="off" aria-label="搜索视频">
+        <button class="li_hp_search-btn" type="submit" aria-label="搜索">
           <i class="iconfont icon-sousuoxiao" aria-hidden="true"></i>
         </button>
       </form>
 
-      <div class="li_bb_hd-tools">
-        <a class="li_bb_hd-tool" href="./about.html" title="大会员"><i class="iconfont icon-bilibili" aria-hidden="true"></i><span>大会员</span></a>
-        <a class="li_bb_hd-tool" href="./profile.html" title="消息"><i class="iconfont icon-weixin" aria-hidden="true"></i><span>消息</span></a>
-        <a class="li_bb_hd-tool" href="./profile.html" title="动态"><i class="iconfont icon-guanzhu" aria-hidden="true"></i><span>动态</span></a>
-        <a class="li_bb_hd-tool" href="./profile.html" title="收藏"><i class="iconfont icon-shoucang" aria-hidden="true"></i><span>收藏</span></a>
-        <a class="li_bb_hd-tool" href="./profile.html" title="历史"><i class="iconfont icon-fanhui" aria-hidden="true"></i><span>历史</span></a>
-        <a class="li_bb_hd-tool" href="./profile.html" title="创作中心"><i class="iconfont icon-tianjia" aria-hidden="true"></i><span>创作中心</span></a>
-        <a class="li_bb_hd-post" href="./profile.html"><i class="iconfont icon-tianjia" aria-hidden="true"></i><span>投稿</span></a>
+      <div class="li_hp_tools">
+        <a class="li_hp_login" href="./login.html">登录</a>
+        <a class="li_hp_tool" href="./about.html" title="大会员">
+          <svg class="li_hp_svg li_hp_svg--fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18l-1.6-9-4.9 3.2L12 6l-2.5 6.2L4.6 9 3 18z"/></svg>
+          <span>大会员</span>
+        </a>
+        <a class="li_hp_tool" href="./profile.html" title="消息">
+          <svg class="li_hp_svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 9.5h8M8 12.5h5"/></svg>
+          <span>消息</span>
+        </a>
+        <a class="li_hp_tool" href="./profile.html" title="动态">
+          <svg class="li_hp_svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/><path d="M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4"/></svg>
+          <span>动态</span>
+        </a>
+        <a class="li_hp_tool" href="./profile.html" title="收藏">
+          <svg class="li_hp_svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 17.4 6.7 20.2l1.1-5.9L3.5 10.2l5.9-.8L12 4z"/></svg>
+          <span>收藏</span>
+        </a>
+        <a class="li_hp_tool" href="./profile.html" title="历史">
+          <svg class="li_hp_svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 10.5A8 8 0 1 1 4 13"/><path d="M3.5 5.5v5h5"/><path d="M12 8.5v4l3 2"/></svg>
+          <span>历史</span>
+        </a>
+        <a class="li_hp_tool" href="./admin.html" title="创作中心">
+          <svg class="li_hp_svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L20 8l-4-4L4 16v4z"/><path d="M14 6l4 4"/></svg>
+          <span>创作中心</span>
+        </a>
+        <a class="li_hp_post" href="./profile.html">
+          <svg class="li_hp_svg li_hp_svg--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10"/><path d="M8 7l4-4 4 4"/><path d="M4 15v4h16v-4"/></svg>
+          <span>投稿</span>
+        </a>
       </div>
     </div>
   </header>
 
-  <!-- 轮播 banner：1100×155，左下角叠加 bilibili 字标，左右半透明箭头 + 底部左侧圆点 -->
-  <div class="li_bb_bn" id="li_bbBanner">
-    <a class="li_bb_bn-slide li_bb_bn-slide--active" href="./list.html?category_id=1">
-      <img src="./images/banners/b1.jpg" alt="banner：动画分区精选">
-    </a>
-    <a class="li_bb_bn-slide" href="./list.html?category_id=2">
-      <img src="./images/banners/b2.jpg" alt="banner：游戏分区热门">
-    </a>
-    <a class="li_bb_bn-slide" href="./list.html?category_id=4">
-      <img src="./images/banners/b3.jpg" alt="banner：音乐分区推荐">
-    </a>
-
-    <div class="li_bb_bn-brand" aria-hidden="true">
-      <i class="iconfont icon-bilibili"></i>
-      <span>bilibili</span>
-    </div>
-
-    <button class="li_bb_bn-arrow li_bb_bn-arrow--prev" id="li_bbBnPrev" type="button" aria-label="上一张">
-      <i class="iconfont icon-fanhui" aria-hidden="true"></i>
-    </button>
-    <button class="li_bb_bn-arrow li_bb_bn-arrow--next" id="li_bbBnNext" type="button" aria-label="下一张">
-      <i class="iconfont icon-fanhui" aria-hidden="true"></i>
-    </button>
-
-    <div class="li_bb_bn-dots" id="li_bbBannerDots"></div>
+  <!-- banner：满宽 155，左下角 bilibili 字标 -->
+  <div class="li_hp_banner">
+    <img src="./images/banners/b1.jpg" alt="bilibili 首页 banner">
+    <span class="li_hp_banner-brand">
+      <i class="iconfont icon-bilibili" aria-hidden="true"></i>bilibili
+    </span>
   </div>
 
-  <!-- 频道容器：左侧两个圆形入口 + 两行胶囊 chip + 右侧竖排小链接（chips 由 li_index.js 渲染） -->
-  <section class="li_bb_ch" aria-label="频道栏目">
-    <div class="li_bb_ch-icons">
-      <a class="li_bb_ch-icon" href="./profile.html">
-        <span class="li_bb_ch-circle li_bb_ch-circle--feed"><i class="iconfont icon-guanzhu" aria-hidden="true"></i></span>
-        <span>动态</span>
-      </a>
-      <a class="li_bb_ch-icon" href="./ranking.html">
-        <span class="li_bb_ch-circle li_bb_ch-circle--hot"><i class="iconfont icon-dianzan_kuai" aria-hidden="true"></i></span>
-        <span>热门</span>
-      </a>
-    </div>
+  <!-- 频道栏：两个圆形入口 + 两行胶囊 + 右侧两行小链接 -->
+  <section class="li_hp_ch" aria-label="频道栏目">
+    <div class="li_hp_ch-inner">
+      <div class="li_hp_ch-icons">
+        <a class="li_hp_ch-icon" href="./profile.html">
+          <span class="li_hp_ch-circle li_hp_ch-circle--feed">
+            <svg class="li_hp_svg li_hp_svg--lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><path d="M7.4 16.6a6.5 6.5 0 0 1 0-9.2M16.6 7.4a6.5 6.5 0 0 1 0 9.2"/></svg>
+          </span>
+          <span>动态</span>
+        </a>
+        <a class="li_hp_ch-icon" href="./ranking.html">
+          <span class="li_hp_ch-circle li_hp_ch-circle--hot">
+            <svg class="li_hp_svg li_hp_svg--lg li_hp_svg--fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c3.6 4.2 6.5 6.6 6.5 10.5a6.5 6.5 0 1 1-13 0c0-1.9.8-3.2 2-4.4.2 1.9 1 3.1 2.1 3.6-.3-4 2.1-6.2 2.4-9.7z"/></svg>
+          </span>
+          <span>热门</span>
+        </a>
+      </div>
 
-    <div class="li_bb_ch-chips" id="li_bbChips"></div>
+      <div class="li_hp_cmds" id="li_hpCmds"></div>
 
-    <div class="li_bb_ch-links">
-      <a href="./list.html">专栏</a>
-      <a href="./about.html">活动</a>
-      <a href="./about.html">社区中心</a>
-      <a href="./list.html">直播</a>
-      <a href="./list.html">课堂</a>
-      <a href="./ranking.html">新歌热榜</a>
+      <div class="li_hp_ch-links">
+        <a class="li_hp_ch-link" href="./list.html">
+          <svg class="li_hp_svg li_hp_svg--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5"/></svg>专栏
+        </a>
+        <a class="li_hp_ch-link" href="./about.html">
+          <svg class="li_hp_svg li_hp_svg--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18"/><path d="M6 4h11l-2 4 2 4H6"/></svg>活动
+        </a>
+        <a class="li_hp_ch-link" href="./about.html">
+          <svg class="li_hp_svg li_hp_svg--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v10H10l-6 4V5z"/></svg>社区中心
+        </a>
+        <a class="li_hp_ch-link" href="./list.html">
+          <svg class="li_hp_svg li_hp_svg--sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="12" height="11" rx="2"/><path d="M15 10l6-3v9l-6-3"/></svg>直播
+        </a>
+        <a class="li_hp_ch-link" href="./list.html">
+          <svg class="li_hp_svg li_hp_svg--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-4 10 4-10 4z"/><path d="M6 11v5c0 2 12 2 12 0v-5"/></svg>课堂
+        </a>
+        <a class="li_hp_ch-link" href="./ranking.html">
+          <svg class="li_hp_svg li_hp_svg--sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="17.5" r="2.4"/><circle cx="17" cy="15.5" r="2.4"/><path d="M9.4 17.5V6l10-2v11.5"/></svg>新歌热榜
+        </a>
+      </div>
     </div>
   </section>
 
-  <!-- 视频流：1020px，大卡（2 行）+ 4 小卡，右侧竖排「换一换」 -->
-  <main class="li_bb_main">
-    <div class="li_bb_feed-row">
-      <div class="li_bb_feed-grid" id="li_bbGrid"></div>
-      <button class="li_bb_more" id="li_bbMore" type="button" aria-label="换一换">
-        <i class="iconfont icon-fanhui" aria-hidden="true"></i>
-        <span>换一换</span>
-      </button>
+  <!-- 内容区：5 列栅格，轮播占 2×2 -->
+  <main class="li_hp_main">
+    <div class="li_hp_grid" id="li_hpGrid">
+      <div class="li_hp_swipe" id="li_hpSwipe">
+        <div class="li_hp_swipe-card">
+          <div class="li_hp_swipe-media" id="li_hpSwipeMedia">
+            <span class="li_hp_swipe-brand"><i class="iconfont icon-bilibili" aria-hidden="true"></i>bilibili</span>
+          </div>
+          <div class="li_hp_swipe-bar">
+            <p class="li_hp_swipe-title" id="li_hpSwipeTitle">不限IP！投稿同人创作赢推流</p>
+            <div class="li_hp_swipe-dots" id="li_hpSwipeDots"></div>
+            <div class="li_hp_swipe-arrows">
+              <button class="li_hp_swipe-arrow" id="li_hpSwipePrev" type="button" aria-label="上一张">
+                <i class="iconfont icon-fanhui" aria-hidden="true"></i>
+              </button>
+              <button class="li_hp_swipe-arrow" id="li_hpSwipeNext" type="button" aria-label="下一张">
+                <i class="iconfont icon-fanhui" aria-hidden="true" style="transform: rotate(180deg);"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <div class="li_bb_empty" id="li_bbEmpty" hidden>
+    <div class="li_hp_empty" id="li_hpEmpty" hidden>
       <i class="iconfont icon-sousuoxiao" aria-hidden="true"></i>
-      <p id="li_bbEmptyText">该分区暂时还没有视频</p>
+      <p id="li_hpEmptyText">该分区暂时还没有视频</p>
       <small>换一换试试看吧</small>
     </div>
   </main>
 
+  <button class="li_hp_more" id="li_hpMore" type="button" aria-label="换一换">
+    <i class="iconfont icon-fanhui" aria-hidden="true"></i>
+    <span>换一换</span>
+  </button>
+
   <!-- 页脚 -->
-  <footer class="li_bb_footer">
-    <div class="li_bb_footer-inner">
-      <div class="li_bb_footer-links">
-        <a href="./about.html">关于我们</a>
-        <a href="./about.html">帮助中心</a>
-        <a href="./about.html">社区规则</a>
-        <a href="./about.html">新手指南</a>
-        <a href="./about.html">联系我们</a>
-      </div>
-      <div class="li_bb_footer-nav">
-        <span class="li_bb_footer-label">站内导航</span>
-        <a href="./index.html">首页</a>
-        <a href="./list.html">列表</a>
-        <a href="./detail.html?id=1">详情示例</a>
-        <a href="./search.html">搜索</a>
-        <a href="./ranking.html">排行</a>
-        <a href="./profile.html">个人中心</a>
-        <a href="./login.html">登录</a>
-        <a href="./register.html">注册</a>
-        <a href="./about.html">关于</a>
-        <a href="./llm.html">AI 看点</a>
-        <a href="./admin.html">后台管理</a>
-        <a href="./database.html">数据库测试</a>
-      </div>
-      <p class="li_bb_footer-copy">© 2026 bilibili 模仿站 · 课程练习 · 姓名：李佳 学号：23001011029</p>
+  <footer class="li_hp_footer">
+    <div class="li_hp_footer-links">
+      <a href="./about.html">关于我们</a>
+      <a href="./about.html">帮助中心</a>
+      <a href="./about.html">社区规则</a>
+      <a href="./about.html">新手指南</a>
+      <a href="./about.html">联系我们</a>
     </div>
+    <div class="li_hp_footer-nav">
+      <a href="./index.html">首页</a>
+      <a href="./list.html">列表</a>
+      <a href="./detail.html?id=1">详情示例</a>
+      <a href="./search.html">搜索</a>
+      <a href="./ranking.html">排行</a>
+      <a href="./profile.html">个人中心</a>
+      <a href="./login.html">登录</a>
+      <a href="./register.html">注册</a>
+      <a href="./about.html">关于</a>
+      <a href="./llm.html">AI 看点</a>
+      <a href="./admin.html">后台管理</a>
+      <a href="./database.html">数据库测试</a>
+    </div>
+    <p class="li_hp_footer-copy">© 2026 bilibili 模仿站 · 课程练习 · 姓名：李佳 学号：23001011029</p>
   </footer>
 
   <button class="li_backtop" id="li_backtop" type="button" aria-label="返回顶部">↑</button>

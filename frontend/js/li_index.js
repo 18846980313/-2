@@ -1,26 +1,51 @@
 /**
- * 姓名：李佳 | 学号：23001011029 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
- * 说明：首页脚本（对齐 bilibili.com：banner 轮播与左右箭头、频道胶囊 chip、
- *       大卡 + 4 小卡视频流、换一换、滚动吸顶、返回顶部、搜索跳转）
+ * 姓名：李佳 | 学号：23001011029 | 时间：2026-12-13 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：首页脚本（1:1 对齐 bilibili.com 官网 1440 版式）
+ *       - 频道栏胶囊（两行、按列填充）
+ *       - 轮播卡 516×374（图片 313 + 信息条 61）：自动 5s、圆点、左右箭头
+ *       - 5 列视频卡（封面 16:9 + 播放/弹幕/时长角标 + 两行标题 + UP 行）
+ *       - 换一换、滚动吸顶变色、返回顶部、搜索跳转
  */
 (function () {
   'use strict';
 
-  /* ==================== 频道胶囊配置（两行） ==================== */
-  var li_CHIP_ROWS = [
-    ['番剧', '国创', '综艺', '动画', '鬼畜', '舞蹈', '娱乐', '科技数码', '美食', '汽车', '体育运动'],
-    ['电影', '电视剧', '纪录片', '游戏', '音乐', '影视', '知识', '资讯', '小剧场', '时尚美妆']
+  /* ==================== 频道胶囊（按列填充，两行） ==================== */
+  var li_CMDS = [
+    '番剧', '电影', '国创', '电视剧', '综艺', '纪录片', '动画', '游戏',
+    '鬼畜', '音乐', '舞蹈', '影视', '娱乐', '知识', '科技', '资讯',
+    '美食', '小剧场', '汽车', '时尚', '体育运动', '健身'
   ];
 
+  /* 轮播位广告：图片 + 标题 + 跳转 */
+  var li_SLIDES = [
+    { li_img: './images/banners/b1.jpg', li_title: '不限IP！投稿同人创作赢推流', li_href: './list.html?category_id=1' },
+    { li_img: './images/banners/b2.jpg', li_title: '游戏分区热门推荐 · 新作抢先看', li_href: './list.html?category_id=2' },
+    { li_img: './images/banners/b3.jpg', li_title: '音乐区新歌热榜 · 每周更新', li_href: './list.html?category_id=4' },
+    { li_img: './images/covers/c1.jpg', li_title: '动画区精选：本季新番同步追更', li_href: './list.html?category_id=1' },
+    { li_img: './images/covers/c2.jpg', li_title: '知识区 UP 主创作激励计划', li_href: './list.html' },
+    { li_img: './images/covers/c3.jpg', li_title: '纪录片专场：人文历史高分合集', li_href: './list.html' },
+    { li_img: './images/covers/c4.jpg', li_title: '舞蹈区投稿活动进行中', li_href: './list.html' },
+    { li_img: './images/covers/c5.jpg', li_title: '科技数码：新品上手实测', li_href: './list.html' }
+  ];
+
+  /* 统计角标图标（内联 SVG，避免引入第三方图标库） */
+  var li_IC_PLAY = '<svg class="li_hp_ic" viewBox="0 0 16 16" aria-hidden="true">' +
+    '<path d="M2 3.6C2 2.7 2.7 2 3.6 2h8.8c.9 0 1.6.7 1.6 1.6v8.8c0 .9-.7 1.6-1.6 1.6H3.6C2.7 14 2 13.3 2 12.4V3.6Z" fill="#fff"/>' +
+    '<path d="M6.4 5.3 10.9 8l-4.5 2.7V5.3Z" fill="#18191C"/></svg>';
+
+  var li_IC_DANMU = '<svg class="li_hp_ic" viewBox="0 0 16 16" aria-hidden="true">' +
+    '<path d="M2 3.6C2 2.7 2.7 2 3.6 2h8.8c.9 0 1.6.7 1.6 1.6v6.8c0 .9-.7 1.6-1.6 1.6H7.2L4.3 14v-2H3.6C2.7 12 2 11.3 2 10.4V3.6Z" fill="#fff"/>' +
+    '<path d="M4.8 5.4h6.4v1.2H4.8V5.4Zm0 2.6h4.2v1.2H4.8V8Z" fill="#18191C"/></svg>';
+
   var li_state = {
-    li_categoryMap: {},
-    li_videoLoading: false
+    li_catMap: {},
+    li_loading: false,
+    li_round: 0
   };
 
   var li_toastTimer = null;
 
   /* ==================== 工具函数 ==================== */
-  /** 转义 HTML 特殊字符 */
   function li_esc(li_val) {
     return String(li_val == null ? '' : li_val).replace(/[&<>"']/g, function (li_ch) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[li_ch];
@@ -43,10 +68,18 @@
     return './' + li_s.replace(/^\.\//, '');
   }
 
-  /** 取昵称首字，用于小头像占位 */
-  function li_firstChar(li_name) {
-    var li_text = String(li_name == null ? '' : li_name).trim();
-    return li_text ? li_text.charAt(0) : 'UP';
+  /** 发布时间 → 官网同款相对时间 */
+  function li_relTime(li_text) {
+    if (!li_text) return '';
+    var li_time = new Date(String(li_text).replace(/-/g, '/')).getTime();
+    if (isNaN(li_time)) return '';
+    var li_diff = Date.now() - li_time;
+    var li_day = Math.floor(li_diff / 86400000);
+    if (li_day <= 0) return '今天';
+    if (li_day === 1) return '昨天';
+    if (li_day < 30) return li_day + '天前';
+    if (li_day < 365) return Math.floor(li_day / 30) + '个月前';
+    return Math.floor(li_day / 365) + '年前';
   }
 
   /** 轻提示 */
@@ -75,152 +108,149 @@
       });
   }
 
-  /* ==================== 频道胶囊 chip ==================== */
-  /** chip 跳转：数据库存在同名分区则跳列表页，否则跳搜索结果页 */
-  function li_chipHref(li_name) {
-    var li_catId = li_state.li_categoryMap[li_name];
+  /* ==================== 频道胶囊 ==================== */
+  function li_cmdHref(li_name) {
+    var li_catId = li_state.li_catMap[li_name];
     if (li_catId) return './list.html?category_id=' + encodeURIComponent(li_catId);
     return './search.html?kw=' + encodeURIComponent(li_name);
   }
 
-  function li_renderChips() {
-    var li_box = document.getElementById('li_bbChips');
+  function li_renderCmds() {
+    var li_box = document.getElementById('li_hpCmds');
     if (!li_box) return;
-
-    li_box.innerHTML = li_CHIP_ROWS.map(function (li_row) {
-      return '<div class="li_bb_ch-row">' + li_row.map(function (li_name) {
-        return '<a class="li_bb_ch-chip" href="' + li_chipHref(li_name) + '">' + li_esc(li_name) + '</a>';
-      }).join('') + '</div>';
+    li_box.innerHTML = li_CMDS.map(function (li_name) {
+      return '<a class="li_hp_cmd" href="' + li_cmdHref(li_name) + '">' + li_esc(li_name) + '</a>';
     }).join('');
   }
 
-  /* ==================== 视频流：大卡 + 4 小卡 ==================== */
-  function li_bigCardHtml(li_v) {
-    return '<a class="li_bb_big" href="./detail.html?id=' + encodeURIComponent(li_v.li_id) + '">' +
-      '<img class="li_bb_big-img" src="' + li_img(li_v.li_cover) + '" alt="' + li_esc(li_v.li_title) + '" loading="lazy">' +
-      '<span class="li_bb_big-shade"></span>' +
-      '<span class="li_bb_big-meta">' +
-        '<i class="iconfont icon-bilibili" aria-hidden="true"></i>' + li_count(li_v.li_views) +
-        '<i class="iconfont icon-gengduo" aria-hidden="true"></i>' + li_count(li_v.li_danmaku) +
-      '</span>' +
-      '<h3 class="li_bb_big-title">' + li_esc(li_v.li_title) + '</h3>' +
-    '</a>';
-  }
-
-  function li_smallCardHtml(li_v) {
-    return '<a class="li_bb_scard" href="./detail.html?id=' + encodeURIComponent(li_v.li_id) + '">' +
-      '<div class="li_bb_scard-cover">' +
+  /* ==================== 视频卡 ==================== */
+  function li_cardHtml(li_v) {
+    var li_rel = li_relTime(li_v.li_created_at);
+    var li_meta = li_esc(li_v.li_author_name || '未知UP主') + (li_rel ? ' · ' + li_rel : '');
+    return '<a class="li_hp_card" href="./detail.html?id=' + encodeURIComponent(li_v.li_id) + '">' +
+      '<div class="li_hp_cover">' +
         '<img src="' + li_img(li_v.li_cover) + '" alt="' + li_esc(li_v.li_title) + '" loading="lazy">' +
-        '<span class="li_bb_scard-dur">' + li_esc(li_v.li_duration || '') + '</span>' +
-        '<span class="li_bb_scard-meta">' +
-          '<span><i class="iconfont icon-bilibili" aria-hidden="true"></i>' + li_count(li_v.li_views) + '</span>' +
-          '<span><i class="iconfont icon-gengduo" aria-hidden="true"></i>' + li_count(li_v.li_danmaku) + '</span>' +
+        '<span class="li_hp_stats">' +
+          '<span class="li_hp_stat">' + li_IC_PLAY + li_count(li_v.li_views) + '</span>' +
+          '<span class="li_hp_stat">' + li_IC_DANMU + li_count(li_v.li_danmaku) + '</span>' +
         '</span>' +
+        '<span class="li_hp_dur">' + li_esc(li_v.li_duration || '00:00') + '</span>' +
       '</div>' +
-      '<h3 class="li_bb_scard-title">' + li_esc(li_v.li_title) + '</h3>' +
-      '<p class="li_bb_scard-up">' +
-        '<span class="li_bb_scard-avatar">' + li_esc(li_firstChar(li_v.li_author_name)) + '</span>' +
-        '<span class="li_bb_scard-upname">' + li_esc(li_v.li_author_name || '未知UP主') + '</span>' +
-      '</p>' +
+      '<h3 class="li_hp_title">' + li_esc(li_v.li_title) + '</h3>' +
+      '<p class="li_hp_meta"><span class="li_hp_up">UP</span>' +
+        '<span class="li_hp_meta-up">' + li_meta + '</span></p>' +
     '</a>';
   }
 
   function li_renderSkeleton() {
-    var li_grid = document.getElementById('li_bbGrid');
+    var li_grid = document.getElementById('li_hpGrid');
     if (!li_grid) return;
-
-    var li_html = '<div class="li_bb_sk-big li_skeleton"></div>';
-    for (var li_i = 0; li_i < 4; li_i++) {
-      li_html += '<div class="li_bb_sk-card">' +
-        '<div class="li_bb_sk-cover li_skeleton"></div>' +
-        '<div class="li_bb_sk-line li_skeleton"></div>' +
-        '<div class="li_bb_sk-line li_bb_sk-line--short li_skeleton"></div>' +
+    var li_html = '';
+    for (var li_i = 0; li_i < 9; li_i++) {
+      li_html += '<div class="li_hp_sk-card">' +
+        '<div class="li_hp_sk-cover li_skeleton"></div>' +
+        '<div class="li_hp_sk-line li_skeleton"></div>' +
+        '<div class="li_hp_sk-line li_hp_sk-line--short li_skeleton"></div>' +
         '</div>';
     }
-    li_grid.innerHTML = li_html;
+    li_grid.insertAdjacentHTML('beforeend', li_html);
+  }
+
+  function li_clearSkeleton() {
+    var li_grid = document.getElementById('li_hpGrid');
+    if (!li_grid) return;
+    Array.prototype.forEach.call(li_grid.querySelectorAll('.li_hp_sk-card'), function (li_el) {
+      li_el.remove();
+    });
   }
 
   function li_showEmpty(li_msg) {
-    var li_empty = document.getElementById('li_bbEmpty');
-    var li_text = document.getElementById('li_bbEmptyText');
+    var li_empty = document.getElementById('li_hpEmpty');
+    var li_text = document.getElementById('li_hpEmptyText');
     if (li_text) li_text.textContent = li_msg;
     if (li_empty) li_empty.hidden = false;
   }
 
   function li_loadVideos() {
-    var li_grid = document.getElementById('li_bbGrid');
-    var li_empty = document.getElementById('li_bbEmpty');
-    if (!li_grid || li_state.li_videoLoading) return;
+    var li_grid = document.getElementById('li_hpGrid');
+    var li_empty = document.getElementById('li_hpEmpty');
+    if (!li_grid || li_state.li_loading) return;
 
-    li_state.li_videoLoading = true;
-    li_renderSkeleton();
+    li_state.li_loading = true;
     if (li_empty) li_empty.hidden = true;
+    li_renderSkeleton();
 
-    var li_url = '/api/li_video/list?page=1&size=12&_t=' + Date.now();
+    var li_url = '/api/li_video/list?page=1&size=20&_t=' + Date.now() + '&_r=' + (li_state.li_round || 0);
 
     li_api(li_url)
       .then(function (li_data) {
         var li_list = (li_data && li_data.list) || [];
+        li_clearSkeleton();
+        Array.prototype.forEach.call(li_grid.querySelectorAll('.li_hp_card'), function (li_el) {
+          li_el.remove();
+        });
         if (!li_list.length) {
-          li_grid.innerHTML = '';
           li_showEmpty('暂时还没有视频');
           return;
         }
-        var li_html = li_bigCardHtml(li_list[0]);
-        li_list.slice(1, 5).forEach(function (li_v) {
-          li_html += li_smallCardHtml(li_v);
-        });
-        li_grid.innerHTML = li_html;
-        console.log('[li_index] 视频流渲染完成：大卡 1 张，小卡 ' + Math.min(li_list.length - 1, 4) + ' 张');
+        // 换一换：轮转起始位置，让卡片顺序变化
+        var li_start = (li_state.li_round * 5) % li_list.length;
+        var li_ordered = li_list.slice(li_start).concat(li_list.slice(0, li_start));
+        li_grid.insertAdjacentHTML('beforeend', li_ordered.map(li_cardHtml).join(''));
+        console.log('[li_index] 视频流渲染完成：' + li_ordered.length + ' 张卡片');
       })
       .catch(function (li_err) {
         console.error('[li_index] 视频列表加载失败：', li_err);
-        li_grid.innerHTML = '';
+        li_clearSkeleton();
         li_showEmpty('视频加载失败，请稍后重试');
         li_toast('视频加载失败，请稍后重试');
       })
       .finally(function () {
-        li_state.li_videoLoading = false;
+        li_state.li_loading = false;
       });
   }
 
-  /* ==================== banner 轮播 ==================== */
-  function li_initBanner() {
-    var li_banner = document.getElementById('li_bbBanner');
-    var li_dots = document.getElementById('li_bbBannerDots');
-    var li_prev = document.getElementById('li_bbBnPrev');
-    var li_next = document.getElementById('li_bbBnNext');
-    if (!li_banner || !li_dots) return;
+  /* ==================== 轮播卡 ==================== */
+  function li_initSwipe() {
+    var li_media = document.getElementById('li_hpSwipeMedia');
+    var li_dots = document.getElementById('li_hpSwipeDots');
+    var li_title = document.getElementById('li_hpSwipeTitle');
+    var li_prev = document.getElementById('li_hpSwipePrev');
+    var li_next = document.getElementById('li_hpSwipeNext');
+    var li_box = document.getElementById('li_hpSwipe');
+    if (!li_media || !li_dots) return;
 
-    var li_slides = li_banner.querySelectorAll('.li_bb_bn-slide');
-    var li_total = li_slides.length;
-    if (!li_total) return;
-
-    var li_current = 0;
+    var li_total = li_SLIDES.length;
+    var li_imgs = [];
+    var li_index = 0;
     var li_timer = null;
 
-    li_dots.innerHTML = '';
-    for (var li_i = 0; li_i < li_total; li_i++) {
-      li_dots.innerHTML += '<button type="button" class="li_bb_bn-dot' +
-        (li_i === 0 ? ' li_bb_bn-dot--active' : '') +
-        '" data-li-slide="' + li_i + '" aria-label="第 ' + (li_i + 1) + ' 张"></button>';
-    }
+    // 图片与圆点
+    li_media.insertAdjacentHTML('beforeend', li_SLIDES.map(function (li_s, li_i) {
+      return '<img class="' + (li_i === 0 ? 'li_hp_on' : '') + '" src="' + li_s.li_img +
+        '" alt="' + li_esc(li_s.li_title) + '"' + (li_i === 0 ? '' : ' loading="lazy"') + '>';
+    }).join(''));
+    li_dots.innerHTML = li_SLIDES.map(function (li_s, li_i) {
+      return '<button class="li_hp_swipe-dot' + (li_i === 0 ? ' li_hp_swipe-dot--on' : '') +
+        '" type="button" data-li-slide="' + li_i + '" aria-label="第 ' + (li_i + 1) + ' 张"></button>';
+    }).join('');
 
-    function li_show(li_index) {
-      li_current = (li_index + li_total) % li_total;
+    li_imgs = li_media.querySelectorAll('img');
+    var li_dotsAll = li_dots.querySelectorAll('.li_hp_swipe-dot');
+
+    function li_show(li_to) {
+      li_index = (li_to + li_total) % li_total;
       for (var li_k = 0; li_k < li_total; li_k++) {
-        li_slides[li_k].classList.toggle('li_bb_bn-slide--active', li_k === li_current);
+        li_imgs[li_k].classList.toggle('li_hp_on', li_k === li_index);
+        li_dotsAll[li_k].classList.toggle('li_hp_swipe-dot--on', li_k === li_index);
       }
-      var li_allDots = li_dots.querySelectorAll('.li_bb_bn-dot');
-      for (var li_j = 0; li_j < li_allDots.length; li_j++) {
-        li_allDots[li_j].classList.toggle('li_bb_bn-dot--active', li_j === li_current);
-      }
+      if (li_title) li_title.textContent = li_SLIDES[li_index].li_title;
     }
 
     function li_start() {
       li_stop();
       li_timer = window.setInterval(function () {
-        li_show(li_current + 1);
+        li_show(li_index + 1);
       }, 5000);
     }
 
@@ -240,37 +270,40 @@
 
     if (li_prev) {
       li_prev.addEventListener('click', function () {
-        li_show(li_current - 1);
+        li_show(li_index - 1);
         li_start();
       });
     }
 
     if (li_next) {
       li_next.addEventListener('click', function () {
-        li_show(li_current + 1);
+        li_show(li_index + 1);
         li_start();
       });
     }
 
-    li_banner.addEventListener('mouseenter', li_stop);
-    li_banner.addEventListener('mouseleave', li_start);
+    if (li_box) {
+      li_box.addEventListener('mouseenter', li_stop);
+      li_box.addEventListener('mouseleave', li_start);
+    }
 
     li_show(0);
     li_start();
-    console.log('[li_index] banner 轮播初始化完成，共 ' + li_total + ' 张');
+    console.log('[li_index] 轮播卡初始化完成，共 ' + li_total + ' 张');
   }
 
-  /* ==================== 滚动吸顶 / 返回顶部 / 搜索 ==================== */
+  /* ==================== 吸顶 / 返回顶部 / 搜索 / 换一换 ==================== */
   function li_initChrome() {
-    var li_header = document.getElementById('li_bbHeader');
+    var li_header = document.getElementById('li_hpHeader');
     var li_backtop = document.getElementById('li_backtop');
-    var li_form = document.getElementById('li_bbSearchForm');
-    var li_input = document.getElementById('li_bbSearchInput');
+    var li_form = document.getElementById('li_hpSearchForm');
+    var li_input = document.getElementById('li_hpSearchInput');
+    var li_more = document.getElementById('li_hpMore');
 
     function li_onScroll() {
       var li_y = window.pageYOffset || document.documentElement.scrollTop || 0;
-      if (li_header) li_header.classList.toggle('li_bb_header--stuck', li_y > 0);
-      if (li_backtop) li_backtop.classList.toggle('li_backtop--show', li_y > 360);
+      if (li_header) li_header.classList.toggle('li_hp_hd--stuck', li_y > 120);
+      if (li_backtop) li_backtop.classList.toggle('li_backtop--show', li_y > 500);
     }
 
     window.addEventListener('scroll', li_onScroll, { passive: true });
@@ -294,34 +327,32 @@
         window.location.href = './search.html?kw=' + encodeURIComponent(li_kw);
       });
     }
-  }
 
-  /* ==================== 事件绑定与初始化 ==================== */
-  function li_bindEvents() {
-    var li_more = document.getElementById('li_bbMore');
     if (li_more) {
       li_more.addEventListener('click', function () {
+        li_state.li_round = (li_state.li_round || 0) + 1;
         li_loadVideos();
+        li_toast('已为你换一批推荐');
       });
     }
   }
 
+  /* ==================== 初始化 ==================== */
   function li_init() {
-    li_renderChips();
-    li_bindEvents();
-    li_loadVideos();
-    li_initBanner();
+    li_renderCmds();
+    li_initSwipe();
     li_initChrome();
+    li_loadVideos();
 
     li_api('/api/li_category/list')
       .then(function (li_data) {
         var li_categories = (li_data && li_data.list) || [];
-        li_state.li_categoryMap = {};
+        li_state.li_catMap = {};
         li_categories.forEach(function (li_c) {
-          li_state.li_categoryMap[li_c.li_name] = Number(li_c.li_id) || 0;
+          li_state.li_catMap[li_c.li_name] = Number(li_c.li_id) || 0;
         });
-        li_renderChips();
-        console.log('[li_index] 分区加载完成：', li_categories.length, '个');
+        li_renderCmds();
+        console.log('[li_index] 分区加载完成：' + li_categories.length + ' 个');
       })
       .catch(function (li_err) {
         console.error('[li_index] 分区加载失败：', li_err);
