@@ -665,6 +665,7 @@ button:focus-visible {
 
 .li_video-cover {
   position: relative;
+  display: block;
   aspect-ratio: 16 / 9;
   overflow: hidden;
   background: #000;
